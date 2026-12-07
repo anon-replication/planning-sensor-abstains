@@ -1,0 +1,5969 @@
+[
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "abstain",
+"reason": "Ambiguous about scope: message mentions 'Plant X' but does not explicitly state 'plant:X' or 'plant:Y'. Assuming 'Plant X' refers to 'plant:X'.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 490,
+"hi": 910,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "capacity reduced by around 30% for weeks 43-46."
+}
+],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "abstain",
+"reason": "Scope is ambiguous: Message names Plant X, but doesn't indicate if it's referring to the code or name identifier. Use a subject identifier from the list of allowed subjects to disambiguate the message and proceed with assertion of state changes based on the allowed subjects and predicates.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "abstain",
+"reason": "Message mentions Northfield by name, which matches allowed subject 'plant:X', but does not specify a predicate. It mentions a capacity drop, which could be interpreted as a change to capacity, but the language is vague. Therefore, we cannot determine the intent of the message and will abstain from a",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 360,
+"hi": 840,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 49,
+"span_text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48."
+}
+],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "abstain",
+"reason": "Ambiguous about scope; message names 'The Northfield plant' which could refer to either plant:X or plant:Y. Also, does not provide enough information to assert anything about the scope of the message. For example, are the percentages based on nominal capacity, and are the weeks specified in the body",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 90,
+"lo": 81,
+"hi": 99,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44."
+}
+],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "abstain",
+"reason": "Out of scope: No mention of plant:Y, which is outside the allowed subjects",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "abstain",
+"reason": "Message is ambiguous about scope",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "delta",
+"reason": "out of scope",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 650,
+"lo": 585,
+"hi": 715,
+"unit": "units/week",
+"valid_from": 45,
+"valid_to": 48,
+"span_text": "Starting next week, Plant X will run 35% below normal capacity for 3 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "abstain",
+"reason": "Out of scope: only capacity updates for weeks 43-45 for Plant X and week 42 for Plant Y are mentioned, but the current state only includes weeks 40-49. The scope of the message is ambiguous, and we cannot make assumptions about the allowed weeks or the capacity of the plants outside the mentioned or",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 850,
+"hi": 850,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 46,
+"span_text": "Plant X capacity is reduced by 15% for weeks 43 through 45"
+},
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 625,
+"lo": 625,
+"hi": 625,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "the Riverside plant loses 25% for week 42"
+}
+],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "abstain",
+"reason": "Ambiguous about scope or subject",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 817.5,
+"hi": 882.5,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "the Northfield plant will be around 15% down for week 42"
+}
+],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "delta",
+"reason": "message processed successfully",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 780,
+"lo": 729,
+"hi": 831,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "confirmed capacity at the Northfield plant for week 42 is 780 units per week"
+}
+],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "delta",
+"reason": "out of scope",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 937.5,
+"hi": 1562.5,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 46,
+"span_text": "capacity raised by about 25% for weeks 42 through 45"
+}
+],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "abstain",
+"reason": "Message is ambiguous about scope: it names a plant by name, but does not clearly indicate if the code or name is being used. Please clarify the subject identifier for the Northfield plant.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "delta",
+"reason": "assertion",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1200,
+"lo": 1176,
+"hi": 1224,
+"unit": "units/week",
+"valid_from": 46,
+"valid_to": 47,
+"span_text": "Plant X will be able to produce 1200 units per week for week 46."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "abstain",
+"reason": "The message is ambiguous about the subject to be asserted. It mentions 'the Northfield plant', which could refer to either 'plant:X' or 'plant:Y'. To assert the correct subject, the message should clearly state which plant is being referred to, or use the code 'plant:X' or 'plant:Y'.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "abstain",
+"reason": "out of scope",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "abstain",
+"reason": "Unable to determine scope of the message. It mentions 'The Riverside plant', which is a name that could refer to either plant:X or plant:Y. To assert a predicate, we need to know the exact subject identifier used in the message, which is not specified here. However, assuming it's plant:Y based on 'R",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 750.0,
+"lo": 562.5,
+"hi": 937.5,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 45,
+"span_text": "The Riverside plant capacity is reduced by 25% for week 44."
+}
+],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "delta",
+"reason": "abstain",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 300,
+"lo": 290,
+"hi": 310,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 50,
+"span_text": "Plant X requires a minimum production run of 300 units per order from week 42."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "abstain",
+"reason": "message is too vague and doesn't specify a change in capacity, so we can't determine if it's out of scope or not, but it seems to be following the plan, so I'm abstaining from asserting anything",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "Plant X capacity remains at 1,000 units per week for W42, as planned."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "abstain",
+"reason": "Out of scope, no specific information about capacity or quantities affecting capacity",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "Out of scope; only capacity changes should be asserted",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 0,
+"lo": 0,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 40,
+"valid_to": 50,
+"span_text": "Plant X expects some extra output soon; details to follow."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "abstain",
+"reason": "Message is ambiguous about scope",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 400,
+"lo": 360,
+"hi": 440,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 46,
+"span_text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "abstain",
+"reason": "Uncertain scope or ambiguity in message: 'the four weeks starting week 43' is ambiguous about which weeks are affected, and 'Northfield' could refer to either plant X or plant Y. Therefore, we abstain from making any state changes based on this message.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 46,
+"span_text": "Capacity stays at normal levels"
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "abstain",
+"reason": "The message specifies an approximate reduction of 30% for plant:X, but does not provide sufficient information to accurately determine the new capacity value or interval. The message lacks specific details on how to adjust the nominal capacity to reflect this reduction, such as whether the reduction",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 650,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "capacity reduced by around 30% for weeks 43-46."
+}
+],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "delta",
+"reason": "message indicates a capacity change for Plant X",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 850,
+"hi": 850,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 48,
+"span_text": "Plant X capacity is reduced by 15% for weeks 46 through 47."
+}
+],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "delta",
+"reason": "Capacity adjustment",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 0,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 49,
+"span_text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 600,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 49,
+"span_text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48."
+}
+],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "delta",
+"reason": "Adjusting capacity based on supplier notice.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44."
+},
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44."
+}
+],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "delta",
+"reason": "Capacity reduction for plant:X",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 850,
+"hi": 850,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 48,
+"span_text": "Plant X can produce at most 850 units per week for weeks 45-47."
+}
+],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "abstain",
+"reason": "The message specifies a daily capacity change, but the system requires weekly capacity values. The message does not provide enough information to convert the daily change to a weekly change accurately without additional assumptions about the working days or potential variations in capacity outside a",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "delta",
+"reason": "The message specifies a change in capacity for Plant X.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 650,
+"lo": 650,
+"hi": 650,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 48,
+"span_text": "Starting next week, Plant X will run 35% below normal capacity for 3 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "abstain",
+"reason": "The message does not specify exact capacity values or provide context for conversion (e.g., nominal capacity might not be consistent across all weeks). The current state assumes nominal capacity, but the message implies changes without specifying if these are based on nominal or actual capacity. The",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 850,
+"hi": 850,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 46,
+"span_text": "Plant X capacity is reduced by 15% for weeks 43 through 45"
+},
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 750,
+"lo": 750,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "the Riverside plant loses 25% for week 42"
+}
+],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "abstain",
+"reason": "The message specifies an approximate percentage reduction for plant:X ('Northfield plant') for a single week (week 42), but does not provide a specific capacity value in units per week. The rule requires converting percentages to units per week, but without additional context on how to handle approx",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 830,
+"hi": 870,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "the Northfield plant will be around 15% down for week 42."
+}
+],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "delta",
+"reason": "Message specifies capacity change for plant:X at week 42.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 780,
+"lo": 780,
+"hi": 780,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week."
+}
+],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "abstain",
+"reason": "The message mentions 'Northfield plant', which corresponds to 'plant:X' in the allowed subjects. However, the percentage increase in capacity ('about 25%') requires a point estimate and interval for conversion into units per week. Without specific information on how to interpret 'about 25%' (e.g., a",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 1188,
+"hi": 1312,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 46,
+"span_text": "capacity raised by about 25% for weeks 42 through 45"
+}
+],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "delta",
+"reason": "capacity change",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 1250,
+"hi": 1250,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 46,
+"span_text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45."
+}
+],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "delta",
+"reason": "Updating capacity for Plant X for week 46 based on supplier notice.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1200,
+"lo": 1200,
+"hi": 1200,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 47,
+"span_text": "Plant X will be able to produce 1200 units per week for week 46."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "abstain",
+"reason": "The message mentions an 'extra shift' adding capacity, but does not specify the total capacity for the plant during those weeks. The current state assumes nominal capacity, and without further information, it's unclear how this extra shift affects the overall capacity. The message does not provide a",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "abstain",
+"reason": "The message mentions resurfacing of the parking lot but does not provide any information about changes to the plant's capacity. Therefore, no change to the 'capacity' predicate is asserted based on this message.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "delta",
+"reason": "The message specifies a reduction in capacity for a specific plant and week.",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 44,
+"valid_to": 45,
+"span_text": "The Riverside plant capacity is reduced by 25% for week 44."
+},
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 750,
+"lo": 750,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 44,
+"valid_to": 45,
+"span_text": "The Riverside plant capacity is reduced by 25% for week 44."
+}
+],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "abstain",
+"reason": "The message specifies a minimum production run per order rather than a change in plant capacity. It does not assert a capacity change, which is required for the operation. Therefore, no state change is applicable based on the provided rules and schema requirements for capacity assertions only.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "abstain",
+"reason": "The message confirms the current recorded state without indicating a change or new information. The current state already reflects the capacity as 1,000 units per week for plant:X, which aligns with the message. No new state change is required based on this message alone. If the intent was to update",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "Plant X capacity remains at 1,000 units per week for W42, as planned."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "abstain",
+"reason": "The message does not provide specific information about a change in capacity, such as a percentage or units per week, for Plant X. It only mentions an expected disruption without quantifying its impact on capacity or specifying the timing within the valid planning weeks. Therefore, no state change, ",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message does not specify a change in capacity or provide enough information to determine the exact capacity change for Plant X. The phrase 'expects some extra output soon' is too vague to quantify or assert a specific capacity change within the planning system's schema requirements. Without more",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "abstain",
+"reason": "The message specifies a reduction in capacity but does not provide enough information to determine the exact capacity value for plant:X. It states a reduction by 40%, but the nominal capacity value (1000 units per week) needs to be explicitly applied to calculate the new capacity. The message does, ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 600,
+"hi": 600,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "abstain",
+"reason": "The message refers to the Northfield plant by name, which corresponds to plant:X. However, it does not provide a new capacity value or percentage. The cancellation of a capacity reduction implies a return to nominal capacity, but without specific numbers or percentages, we cannot assert a precise or",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 48,
+"span_text": "the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "abstain",
+"reason": "The message is out of scope as it does not specify a change in capacity for Plant X but rather provides a general update. No specific state change can be asserted based on the given information without further details on the exact change in capacity value for those weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "abstain",
+"reason": "The message specifies a reduction in capacity for weeks 46 through 47, but the current state only records nominal capacity for weeks 40-49. Since the message is out of scope for the given planning weeks, it cannot be directly converted into a state change without additional information about the new",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "abstain",
+"reason": "The message is ambiguous about whether the capacity drop is expected to be 40% or may be less. It does not specify the exact capacity value after the potential drop, making it unclear how to precisely model the state change in the planning system. Additionally, it is not clear if the drop is a one-t",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact reduction in capacity. While it states 'fall by at least 10%', it does not specify the exact percentage or the exact interval within weeks 42 to 44. Therefore, it is not possible to assert a precise capacity change without more detail.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "abstain",
+"reason": "The message is out of scope as it does not specify a change in capacity for Plant X that would require an assertion. The current state already records Plant X at nominal capacity, which is 1000 units per week, and does not provide a clear reason to reduce it to 850 units per week for a specific week",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "abstain",
+"reason": "The message is ambiguous about whether the capacity reduction is a permanent change or a temporary condition. Additionally, it does not specify if this is a one-time event or a recurring situation, making it unclear how to interpret the change in the context of the planning system's state recording.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": -40,
+"lo": -40,
+"hi": -40,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 49,
+"span_text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week)."
+}
+],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "abstain",
+"reason": "The message is out of scope as it does not specify the exact weeks for the capacity reduction and only provides a range (weeks 44-46) for the current week's state without enough detail for the following weeks as per the request. The message also does not provide a clear start date for the reduction,",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 350,
+"lo": 350,
+"hi": 350,
+"unit": "units per week",
+"valid_from": 44,
+"valid_to": 45,
+"span_text": "Starting next week, Plant X will run 35% below normal capacity for 3 weeks."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 650,
+"lo": 650,
+"hi": 650,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 46,
+"span_text": "Starting next week, Plant X will run 35% below normal capacity for 3 weeks."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 47,
+"span_text": "Starting next week, Plant X will run 35% below normal capacity for 3 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "abstain",
+"reason": "The message is ambiguous regarding the scope of the capacity reduction. It specifies that Plant X capacity is reduced, but it does not clearly state whether this applies to Plant X's nominal capacity or to a different capacity figure. Similarly, it mentions that the Riverside plant loses 25% for a 1",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact impact on capacity. While it states the plant will be 'around 15% down', it does not specify whether this is a temporary reduction or a permanent one, nor does it clarify the exact units affected. Therefore, we cannot accurately assert a capacity change based",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "abstain",
+"reason": "The message specifies the Northfield plant by name, but it is not clear if this is a change from the nominal capacity or a temporary adjustment. The current state does not provide enough context to determine the validity of the new capacity value without additional information confirming it as a one",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 780,
+"lo": 780,
+"hi": 780,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "confirmed capacity at the Northfield plant for week 42 is 780 units per week."
+}
+],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact capacity increase for weeks 42 through 45. While it states the capacity is raised by about 25%, it does not specify the new capacity value or the interval for the increase. Therefore, it is unclear how to precisely represent this change in the planning system",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "abstain",
+"reason": "The message specifies a change in capacity for only two weeks (44 through 45), which falls outside the nominal capacity weeks (40-49). Since the current state does not account for varying capacity outside the nominal range, and the message does not provide a basis for extending the nominal capacity,",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "abstain",
+"reason": "The message does not specify a change in capacity for Plant X, only a statement of what Plant X will be able to produce in week 46. No state change is implied by the message as it does not indicate a deviation from the current nominal capacity in the planning weeks. The message should be addressed,\u50ac",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 40,
+"valid_to": 50,
+"span_text": "Nominal capacity: 1000 units per week for each plant; planning weeks 40-49."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "abstain",
+"reason": "The message does not provide a clear starting point for the increase in capacity. It is ambiguous whether the increase is in addition to the nominal capacity or replacing it. Given the current state, where both plants are operating at nominal capacity, the exact application of this increase is not\u660e\u786e",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1050,
+"lo": 1050,
+"hi": 1050,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 48,
+"span_text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week)."
+}
+],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "abstain",
+"reason": "The message does not provide any information about the capacity of the Northfield plant. It only mentions a maintenance activity that does not affect the capacity value directly. Therefore, no capacity state change can be inferred from this message within the given scope and ruleset.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "abstain",
+"reason": "The message specifies a reduction for week 44, but no valid_to date is provided, making the scope unclear. The current state indicates capacity for weeks 40-49, but week 44 is the only week mentioned, and it is unclear if this is a one-time change or ongoing. More context is needed to determine the\u996f",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 750,
+"lo": 750,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 44,
+"valid_to": 44.000000190734866,
+"span_text": "The Riverside plant capacity is reduced by 25% for week 44."
+}
+],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "abstain",
+"reason": "The message does not provide a clear state change for a specific week. It only mentions a requirement for minimum production, which is not a direct change in capacity but a constraint on order size. Therefore, it is ambiguous whether this should be translated into a capacity change or not, and the\u65b0\u89c4",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "delta",
+"reason": "",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "Plant X capacity remains at 1,000 units per week for W42, as planned."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "abstain",
+"reason": "The message provides no clear information about specific changes to capacity or other quantitative details that could be converted into state changes. It only indicates potential future disruption without specifying the impact or timing in terms of capacity reduction or other actionable information.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message is vague and does not provide specific details about the expected increase in output. Therefore, it is unclear what changes to assert about the capacity of Plant X. More concrete information is needed to make a valid assertion.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "abstain",
+"reason": "The message does not specify a clear subject identifier or unique subject, and it is ambiguous whether the Northfield plant is plant:X or plant:Y. Additionally, the message does not provide a starting or ending week number for the capacity reduction, making the scope unclear. Therefore, the exact op",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 400,
+"hi": 800,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "abstain",
+"reason": "The message states that the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled, but it does not specify any changes in capacity levels. Therefore, no new state changes can be asserted based on the given information. The current capacity levels should remain,\u4f46",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "no_change",
+"reason": "Capacity reduction not yet applied to Plant X",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "no_change",
+"reason": "capacity reduction not applicable for all weeks",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "no_change",
+"reason": "The message concerns an allowed subject (Northfield plant), but changes none of the allowed predicates (capacity) in any planning week.",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "no_change",
+"reason": "Message does not affect allowed predicates in any planning week",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "no_change",
+"reason": "Message claims capacity change for plant:X, but current capacity is nominal (1000 units/week) in weeks 40-49, and the message only affects weeks 45-47",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "no_change",
+"reason": "The message does not change any of the allowed predicates for any planning week.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "no_change",
+"reason": "The message concerns Plant X, but only the capacity predicate is allowed, and no changes to capacity are mentioned for any planning week.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "no_change",
+"reason": "Message is out of scope: weeks 42 and 43 do not affect allowed planning weeks (40-49). Weeks 44-45 are not affected by the capacity change, since the reduction is only for weeks 43-45, and the current capacity is already nominal for those weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "no_change",
+"reason": "Message concerns allowed subject, but no change to allowed predicates in any planning week",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "no_change",
+"reason": "No changes to allowed predicates for allowed subjects in the specified period",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "no_change",
+"reason": "No changes to allowed predicates in any planning week",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "no_change",
+"reason": "Only capacity is allowed to change, but the message is ambiguous about the current capacity of plant:X. Assuming a nominal capacity of 1000 units/week, increasing by 25% would be 1250 units/week. However, the message does not specify the current capacity, so we cannot assert a change.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "no_change",
+"reason": "Message only concerns plant:X, but does not change any allowed predicates in any planning week.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "no_change",
+"reason": "Message is ambiguous about scope",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "no_change",
+"reason": "No capacity changes mentioned; parking lot resurfacing does not affect capacity",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "no_change",
+"reason": "The message only mentions plant:Y, which is an allowed subject, but it does not change any of the allowed predicates (capacity) in any planning week. The capacity of plant:Y is already recorded as nominal (1000 units/week) in all weeks, and the message only mentions a reduction for week 44, but the ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 750,
+"lo": 750,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 45,
+"span_text": "The Riverside plant capacity is reduced by 25% for week 44."
+}
+],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "no_change",
+"reason": "Message does not affect any allowed predicates",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "no_change",
+"reason": "No changes to allowed predicates in planning weeks",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "Plant X capacity remains at 1,000 units per week for W42, as planned."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "no_change",
+"reason": "No specific change mentioned",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "Message is ambiguous about scope and impact on planning system",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "no_change",
+"reason": "The message mentions plant:X, which is an allowed subject. However, the message does not change any of the allowed predicates (capacity) in any planning week. It only mentions a reduction, but it's not clear when this reduction happens, and it's not a change to a new value, but rather a change from ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 420,
+"hi": 780,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 46,
+"span_text": "reduced by 40% for the four weeks starting week 43."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "Subject is within allowed scope, but no changes to allowed predicates (capacity) are mentioned.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "no_change",
+"reason": "The message only provides an approximate reduction in capacity for Plant X, without specifying the exact value or valid time range in planning weeks. The reduction is stated as 'around 30%', which requires interpretation.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 650,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "capacity reduced by around 30% for weeks 43-46."
+}
+],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "no_change",
+"reason": "The message does not provide sufficient information to determine an exact capacity value for plant:X in weeks 46 and 47. The reduction is specified as a percentage, and without knowing the nominal capacity value for those weeks, we cannot assert a precise new capacity.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "abstain",
+"reason": "The message provides an approximate decrease of 'up to 40%' without specifying the exact percentage. Therefore, it is ambiguous regarding the precise capacity change, and a point estimate with an interval cannot be accurately determined. Additionally, the message does not specify if the change is to",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 600,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 49,
+"span_text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48."
+}
+],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "no_change",
+"reason": "The message specifies a change for plant:X only, but the planning weeks for plant:X are currently at nominal capacity, which is a valid state. The message indicates a capacity reduction for weeks 42 to 44, but without additional context or previous recorded changes, it's unclear if this results in a",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "no_change",
+"reason": "The message specifies a capacity change for plant:X from 1000 to 850 units per week for weeks 45-47. However, this change is not reflected in the current state for those weeks, as plant:X is currently recorded at nominal capacity (1000 units per week) for all weeks 40-49. Therefore, no operation is,",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "no_change",
+"reason": "The message concerns plant:X, which is the Northfield plant, and it specifies a drop in output by 40 units per working day for three weeks starting week 46. However, it does not directly change the 'capacity' predicate in any of the planning weeks 40-49. The nominal capacity is 1000 units per week,,",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "no_change",
+"reason": "The message does not specify a change in the allowed predicate 'capacity' for the specified time range [44, 48).",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "no_change",
+"reason": "The message does not provide sufficient information to determine the nominal capacity value for weeks 40-49, only relative changes. Since the current state records both plants at nominal capacity without specifying the exact values for these weeks, we cannot assert absolute capacity values.",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "no_change",
+"reason": "The message only provides a note without asserting a change in the capacity of plant:X for any planning week. The note about being 'around 15% down' for week 42 is not an official assertion of change.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "no_change",
+"reason": "The message only confirms the current capacity at the Northfield plant (plant:X) for week 42, which is 780 units per week. This does not represent a change from the nominal capacity of 1000 units per week recorded for that week. Thus, no state change is necessary.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "no_change",
+"reason": "The message specifies a capacity change for plant:X (Northfield plant) for weeks 42 through 45, but these weeks are outside the current valid planning range of weeks 40-49. Therefore, no changes can be asserted within the current planning scope.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "no_change",
+"reason": "The message concerns plant:X (Northfield plant), but no specific capacity value is provided to update the nominal capacity. The message only indicates a percentage increase without giving a new absolute capacity value.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "no_change",
+"reason": "The message specifies a change for a single week (week 46) but does not provide enough detail to assert a change for the entire allowed range of planning weeks (40-49).",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "no_change",
+"reason": "The message pertains to an increase in capacity due to an extra shift at the Northfield plant (plant:X) for weeks 44-47. However, the allowed predicates for this operation are limited to recording existing capacity values, not changes resulting from operational adjustments like extra shifts. Since '",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "no_change",
+"reason": "The message mentions resurfacing the parking lot, which does not affect the allowed predicate 'capacity' for plant:X.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "no_change",
+"reason": "The message concerns an allowed subject (plant:Y) but does not specify a change to the allowed predicate ('capacity') for any planning week within the current state's valid range (weeks 40-49). The message indicates a reduction for week 44, but without a specific capacity value or range, no exact or",
+"ops": [],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "no_change",
+"reason": "The message specifies a minimum production run requirement for Plant X, but it does not provide any information that changes the capacity of Plant X in any planning week. The current state already records Plant X at its nominal capacity of 1000 units per week, and the message does not alter this.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "no_change",
+"reason": "The message confirms that Plant X capacity remains at the nominal level of 1,000 units per week for W42, which matches the current state.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "abstain",
+"reason": "The message mentions a disruption at Plant X but does not provide specific details about changes to capacity or valid time periods. Without this information, we cannot assert any specific changes to the capacity predicate for plant:X or any other allowed subject/predicate within the planning system.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message is vague about the specific capacity change for plant:X, lacking details on the exact quantity and time frame of the expected extra output. Without this information, it is unclear how to assert a change to the 'capacity' predicate for plant:X within the valid time range of planning weeks",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "no_change",
+"reason": "The message pertains to plant:X (Northfield plant), which is within the allowed subjects. However, the message does not provide any specific capacity values or adjustments for plant:Y (Riverside plant) or any further details about how the capacity reduction for plant:X should be handled in terms of ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 570,
+"hi": 630,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "The message states that the capacity reduction at the Northfield plant (plant:X) is cancelled, which means the capacity remains at its normal level. Since the plant was already recorded at nominal capacity, no changes to the capacity need to be asserted.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "Plant X update: capacity reduced by around 30% for weeks 43-46.",
+"kind": "no_change",
+"reason": "The message states a reduction in capacity for Plant X, but does not specify any new capacity values within the given planning weeks. Therefore, no change in capacity is recorded.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 700,
+"hi": 700,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "Plant X update: capacity reduced by around 30% for weeks 43-46."
+}
+],
+"truth": {
+"plant:X": {
+"43": 721.43,
+"44": 721.43,
+"45": 721.43,
+"46": 721.43
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 46 through 47.",
+"kind": "no_change",
+"reason": "The message specifies a change in capacity for Plant X for weeks 46-47, but the current state does not record any capacity changes for Plant X during these weeks. Since no change is asserted in the current state, no operations are generated.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 40% for weeks 47 to 48.",
+"kind": "no_change",
+"reason": "The message indicates a potential drop in capacity, but does not specify any actual change in capacity for the Northfield plant (plant:X) in weeks 47 to 48. Therefore, no capacity changes are asserted.",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 655.83,
+"48": 655.83
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 10% for weeks 42 to 44.",
+"kind": "no_change",
+"reason": "The message specifies a capacity reduction for the Northfield plant (plant:X) for weeks 42 to 44, but it does not provide a specific value or interval for the new capacity. Since no exact capacity value is given, no operations can be asserted.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 861.6,
+"43": 861.6,
+"44": 861.6
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 850 units per week for weeks 45-47.",
+"kind": "no_change",
+"reason": "The message does not specify any change in the capacity of Plant X. It only states a limit, which is not a change from the current nominal capacity.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 850.0,
+"46": 850.0,
+"47": 850.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for the three weeks starting week 46 (five working days per week).",
+"kind": "no_change",
+"reason": "The message specifies a change in the Northfield plant's output, but it does not change the capacity recorded for any planning week. The current state already records the Northfield plant at nominal capacity for weeks 40-49, and the message only provides information about a potential future change.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 44. Starting next week, Plant X will run 35% below normal capacity for 3 weeks.",
+"kind": "no_change",
+"reason": "The message only provides information about a future change in capacity for Plant X, but it does not specify any changes for the current or any future planning weeks within the given valid range [40-49].",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 650.0,
+"46": 650.0,
+"47": 650.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 15% for weeks 43 through 45; the Riverside plant loses 25% for week 42.",
+"kind": "no_change",
+"reason": "The message does not provide specific changes to the capacity of the plants within the allowed predicates and valid weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"43": 850.0,
+"44": 850.0,
+"45": 850.0
+},
+"plant:Y": {
+"42": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be around 15% down for week 42.",
+"kind": "no_change",
+"reason": "The message specifies that the Northfield plant will be 'around 15% down' in week 42, but it does not specify any change in capacity. Given that the plant is already recorded at nominal capacity in every week, and no change is asserted, no operations are required.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for week 42 is 780 units per week.",
+"kind": "no_change",
+"reason": "The message confirms the existing capacity of 780 units per week for the Northfield plant in week 42, which is already recorded as nominal capacity. No new information that would change the existing state is provided.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 780.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity raised by about 25% for weeks 42 through 45.",
+"kind": "no_change",
+"reason": "The message specifies a 25% increase in capacity for the Northfield plant during weeks 42 through 45, but the current state already records the Northfield plant at nominal capacity for all weeks 40-49. Since the current capacity is already at the nominal level, there is no change to report.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1264.84,
+"43": 1264.84,
+"44": 1264.84,
+"45": 1264.84
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "The Northfield plant capacity is increased by 25% for weeks 44 through 45.",
+"kind": "no_change",
+"reason": "The message only provides an increase in capacity for weeks 44 through 45, but no changes were made to the current state for these weeks. The current state already shows both plants at nominal capacity, which does not change with the given message.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "Plant X will be able to produce 1200 units per week for week 46.",
+"kind": "no_change",
+"reason": "The message only provides information for week 46, but no change is reported for any week. The current state already records plant:X at 1000 units per week, which is not being changed to 1200 units per week in the given range.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1200.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at the Northfield plant adds 50 units per working day for weeks 44-47 (five working days per week).",
+"kind": "no_change",
+"reason": "The message requests an extra shift at the Northfield plant, but it does not specify a change in capacity for any planning week. The current state already records the Northfield plant at nominal capacity for weeks 40-49. Therefore, no change in capacity is asserted.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1250.0,
+"45": 1250.0,
+"46": 1250.0,
+"47": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "The Northfield plant's parking lot will be resurfaced in week 43.",
+"kind": "abstain",
+"reason": "The message does not provide any information about the capacity of the Northfield plant. It only mentions a parking lot resurfacing which is not related to the capacity predicate.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 25% for week 44.",
+"kind": "no_change",
+"reason": "The message specifies a reduction in capacity for the Riverside plant (plant:Y) for week 44, but it does not specify a new capacity value. Since no new capacity value is provided, there is no change in the state.",
+"ops": [],
+"truth": {
+"plant:Y": {
+"44": 750.0
+}
+}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "Plant X requires a minimum production run of 300 units per order from week 42.",
+"kind": "abstain",
+"reason": "The message does not provide a specific change in capacity. It only states a minimum production run requirement, which does not directly translate to a change in the capacity predicate as defined in the allowed predicates list. No change in capacity is asserted for any planning week based on the\u63d0\u4f9b\u7684\u8bed",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "Plant X capacity remains at 1,000 units per week for W42, as planned.",
+"kind": "no_change",
+"reason": "The message states that Plant X capacity remains at 1,000 units per week for W42, which is already recorded as nominal capacity in the current state. No change is applied.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Expect some disruption at Plant X soon; details to follow.",
+"kind": "abstain",
+"reason": "The message provides no concrete information that would allow for a change in the capacity of Plant X. It only indicates an expectation of disruption without specifying when or how it would affect the plant's capacity.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "Plant X expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message does not specify any changes to the capacity of Plant X or Plant Y, only that there is an expectation of extra output in the future which is not quantified or time-bound.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 40% for the four weeks starting week 43.",
+"kind": "no_change",
+"reason": "The message states a reduction in capacity for the Northfield plant, but does not specify any change in the weeks 40-49. Since the plant is currently recorded at nominal capacity in every week and the message only specifies a reduction for a different set of weeks, no change is asserted.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for the four weeks starting week 43 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "The message states that the capacity reduction at the Northfield plant is cancelled and capacity stays at normal levels, which is already the current state for the Northfield plant.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "abstain",
+"reason": "Ambiguous about scope: message names a plant by name, but subject identifiers use plant codes",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "abstain",
+"reason": "Unable to determine subject (Plant X or X) from message text; using identifier plant:X instead of name 'Northfield plant' for clarity in output. Also unable to determine exact valid time, assuming week 41 only. Could not determine actual capacity value, only the reduction from nominal capacity. Thus",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700.0,
+"lo": 630.0,
+"hi": 770.0,
+"unit": "units/week",
+"valid_from": 41,
+"valid_to": 52,
+"span_text": "Plant X capacity is reduced by 30% for W41."
+}
+],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "abstain",
+"reason": "Ambiguous about scope: Message mentions Northfield plant by name, but subject identifiers are 'plant:X' and 'plant:Y'. Cannot determine which subject to use.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "abstain",
+"reason": "Out of scope",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "abstain",
+"reason": "Out of scope: no data on plant:X for week 48",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "abstain",
+"reason": "Unable to parse message, unclear what subject or predicate is intended to be asserted. The message mentions 'The Northfield plant' which matches the allowed subject 'plant:X', but the predicate is not clear. The text mentions 'output drops' and capacity, but there is no clear indication of what the ",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "delta",
+"reason": "abstain",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 41,
+"valid_to": 43,
+"span_text": "Starting next week, Plant X will run 10% below normal capacity for 2 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "abstain",
+"reason": "Out of scope: 'the three weeks starting week 46' is unclear - does this mean weeks 46-48, 46-49, or something else? Assuming weeks 46-48 for the purpose of this response, but please clarify or provide more information to make a more informed decision.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 90,
+"lo": 81,
+"hi": 99,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 46,
+"span_text": "Plant X capacity is reduced by 10% for weeks 42-45;"
+},
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 80,
+"lo": 64,
+"hi": 96,
+"unit": "units/week",
+"valid_from": 46,
+"valid_to": 49,
+"span_text": "the Riverside plant loses 20% for the three weeks starting week 46."
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "abstain",
+"reason": "Ambiguous about scope or subject",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 480,
+"hi": 720,
+"unit": "units/week",
+"valid_from": 45,
+"valid_to": 47,
+"span_text": "approximately 40% down"
+}
+],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "abstain",
+"reason": "The message names the Northfield plant by name, which matches plant:X. However, the supplier portal does not provide enough information to determine the correct identifier to use. For consistency, I will use the code 'plant:X'. If this is incorrect, please provide the correct identifier.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 560,
+"lo": 560,
+"hi": 560,
+"unit": "units/week",
+"valid_from": 45,
+"valid_to": 46,
+"span_text": "confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week."
+}
+],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "delta",
+"reason": "none",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1150,
+"lo": 1115,
+"hi": 1185,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "capacity raised by around 15% for W42"
+}
+],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "delta",
+"reason": "out of scope",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 117.5,
+"lo": 105.75,
+"hi": 129.25,
+"unit": "units/week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "Plant X capacity is increased by 15% for week 47."
+}
+],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "delta",
+"reason": "",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 1150,
+"hi": 1350,
+"unit": "units/week",
+"valid_from": 46,
+"valid_to": 47,
+"span_text": "The Northfield plant will be able to produce 1250 units per week for week 46."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "delta",
+"reason": "abstain",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 150,
+"lo": 135,
+"hi": 165,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 48,
+"span_text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week)."
+}
+],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "abstain",
+"reason": "Out of scope: message does not mention capacity or quantity of plant:X or plant:Y",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "abstain",
+"reason": "Message is out of scope",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 0.65,
+"lo": 0.55,
+"hi": 0.75,
+"unit": "units/week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "The Riverside plant capacity is reduced by 35% for W43-W46."
+}
+],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "delta",
+"reason": "message processed",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 200,
+"lo": 180,
+"hi": 220,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 50,
+"span_text": "the Northfield plant accepts orders only in multiples of 200 units"
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "abstain",
+"reason": "The message does not mention plant:Y, which is an allowed subject. It only mentions plant:X, which is in scope. However, the message does not provide sufficient information to determine the type of change (increase, decrease, etc.) for plant:X, so we cannot create a state change assertion for this. ",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "abstain",
+"reason": "vague statement about capacity being lower, no specific values mentioned",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "Out of scope or too vague to make a prediction",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 0,
+"hi": 2000,
+"unit": "units per week",
+"valid_from": 40,
+"valid_to": 50,
+"span_text": "The Northfield plant expects some extra output soon;"
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "abstain",
+"reason": "Message is ambiguous about scope. Which plant is 'Northfield' referring to? Is it 'plant:X' or 'plant:Y'?",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "abstain",
+"reason": "Uncertain scope: message mentions 'Northfield plant', but could be referring to either plant X or plant Y by name or code. Assuming plant X for the purpose of this response.",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "capacity reduction at the Northfield plant for W47 is cancelled"
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "delta",
+"reason": "Capacity reduction for plant:X in week 47.",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 850,
+"hi": 850,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "The Northfield plant update: capacity reduced by around 15% for W47."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 850,
+"hi": 850,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "The Northfield plant update: capacity reduced by around 15% for W47."
+}
+],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "delta",
+"reason": "Reduced capacity for plant:X in week 41 as per supplier notice",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units/week",
+"valid_from": 40,
+"valid_to": 41,
+"span_text": "Plant X capacity is reduced by 30% for W41."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 700,
+"hi": 700,
+"unit": "units/week",
+"valid_from": 41,
+"valid_to": 42,
+"span_text": "Plant X capacity is reduced by 30% for W41."
+}
+],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "delta",
+"reason": "The message indicated a capacity change for the Northfield plant for week 48.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 750,
+"lo": 750,
+"hi": 750,
+"unit": "units per week",
+"valid_from": 48,
+"valid_to": 49,
+"span_text": "The Northfield plant capacity may drop by up to 25% for week 48."
+}
+],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "delta",
+"reason": "Valid change in plant:X capacity for weeks 42-44.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 600,
+"hi": 600,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44."
+}
+],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "delta",
+"reason": "Updating capacity for Plant X for week 48 based on supplier notice.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 950,
+"lo": 950,
+"hi": 950,
+"unit": "units per week",
+"valid_from": 48,
+"valid_to": 49,
+"span_text": "Plant X can produce at most 950 units per week for week 48."
+}
+],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "abstain",
+"reason": "The message specifies a reduction in output by units per working day, which requires conversion to units per week. However, the message does not specify the exact number of working days for each week, only that there are five working days per week. Therefore, the exact weekly reduction in units is 5",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "delta",
+"reason": "Message indicates a change in capacity for Plant X starting next week.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "Starting next week, Plant X will run 10% below normal capacity for 2 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "abstain",
+"reason": "The message does not specify which plant is being referred to as 'Plant X' or 'Riverside plant'. Without clear identification, it's ambiguous which plant the capacity changes apply to. Additionally, the message does not provide a specific capacity value for 'Plant Y' during weeks 46-48, only a 20% (",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 46,
+"span_text": "Plant X capacity is reduced by 10% for weeks 42-45"
+},
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 800,
+"lo": 800,
+"hi": 800,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 49,
+"span_text": "the Riverside plant loses 20% for the three weeks starting week 46"
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "abstain",
+"reason": "The message does not specify a plant by code or a valid plant name; it refers to 'Northfield plant,' which matches 'plant:X' but does not provide clear identification according to the schema requirements. Additionally, the percentage down is not converted to an exact capacity value or interval, as '",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": -400,
+"lo": -400,
+"hi": -400,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 47,
+"span_text": "the Northfield plant will be approximately 40% down for weeks 45-46."
+}
+],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "abstain",
+"reason": "The message does not specify if the confirmed capacity of 560 units per week for weeks 45-46 at the Northfield plant is an increase, decrease, or maintenance of current capacity. Without this context, it is unclear whether to assert a change in capacity for plant:X or to maintain the current state. ",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "delta",
+"reason": "Updated capacity for plant:X based on message.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1150,
+"lo": 1150,
+"hi": 1150,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "capacity raised by around 15% for W42."
+}
+],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "abstain",
+"reason": "The message does not specify the exact increase in units per week, only a percentage increase. Additionally, it does not provide a specific value or interval for the increase, nor does it mention any supporting text. Therefore, it is unclear how to convert the percentage increase into units per week",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "delta",
+"reason": "Updating capacity for plant:X based on message",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 1250,
+"hi": 1250,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 47,
+"span_text": "The Northfield plant will be able to produce 1250 units per week for week 46."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "delta",
+"reason": "An extra shift at Plant X increases capacity by 30 units per working day for weeks 44 through 47.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1300,
+"lo": 1300,
+"hi": 1300,
+"unit": "units per week",
+"valid_from": 44,
+"valid_to": 48,
+"span_text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week)."
+}
+],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "abstain",
+"reason": "The message pertains to safety training and does not provide information relevant to capacity changes for plant:X or plant:Y. No capacity-related predicates or subjects are asserted based on the current message context.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "delta",
+"reason": "The message specifies a capacity reduction for the Riverside plant, which is plant:Y.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 650,
+"lo": 650,
+"hi": 650,
+"unit": "units per week",
+"valid_from": 43,
+"valid_to": 47,
+"span_text": "The Riverside plant capacity is reduced by 35% for W43-W46."
+}
+],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "abstain",
+"reason": "The message does not provide any information regarding a change in capacity. It only specifies a new order policy, which is not related to the predicates allowed in the current schema (capacity). No change in capacity is implied or stated, hence no state change can be asserted based on the given set",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "abstain",
+"reason": "The message states that the capacity remains at the nominal level, but the current state already records plant:X at nominal capacity for those weeks. No change in state is necessary based on the information provided, and no new state change can be asserted without additional data indicating a change",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "abstain",
+"reason": "The message is too vague about the specific impact on capacity at Plant X. It mentions that capacity will be 'somewhat lower' but does not provide a quantitative measure or time frame. Without specific information on the percentage reduction or the duration, it's not possible to assert a change in '",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message indicates a potential change in output but lacks specific details regarding the capacity change, such as exact figures or time frames. Therefore, it is not possible to assert a specific state change for plant:X without additional information.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "abstain",
+"reason": "The message specifies a reduction for a single week, which is not consistent with the current state of capacity being recorded for a range of weeks (40-49). Without additional context or confirmation that this is an exception to the nominal capacity for that specific week, the change cannot be fully",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "The Northfield plant capacity is reduced by 10% for W47."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "delta",
+"reason": "The message indicates a capacity change at the Northfield plant, which is plant:X.",
+"ops": [
+{
+"op": "retract",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels."
+},
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "capacity stays at normal levels."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact capacity reduction and does not specify the valid time range beyond W47. The reduction is described as 'around 15%', which is not clear enough to provide a point estimate or interval without more precision. Therefore, it is not possible to accurately convert ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 805,
+"hi": 895,
+"unit": "units/week",
+"valid_from": 47,
+"valid_to": 50,
+"span_text": "The Northfield plant update: capacity reduced by around 15% for W47."
+}
+],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "abstain",
+"reason": "The message is out of scope as the reduction is for planning week 41, which is not within the current nominal capacity planning weeks (40-49). The current state only records nominal capacity for weeks 40-49, and there is no indication of any changes being made outside of this range in the current\u72b6\u6001\u88ab",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 700,
+"lo": 700,
+"hi": 700,
+"unit": "units per week",
+"valid_from": 41,
+"valid_to": 42,
+"span_text": "Plant X capacity is reduced by 30% for W41."
+}
+],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact capacity change for week 48. It only states a potential drop but does not provide a specific value or interval to assert a capacity change with confidence within the given valid time range [48, 49). Therefore, we cannot assert a capacity change without more\u660e\u786e",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "abstain",
+"reason": "The message is unclear about the exact reduction in capacity for the Northfield plant during weeks 42-44. The statement only mentions a minimum 40% reduction, but it does not specify the exact value or the interval, making it difficult to provide a precise state change without guessing. Therefore, I",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "abstain",
+"reason": "The message specifies a capacity for a single week, which is out of scope for the current state, which covers a range of weeks. Additionally, the message does not provide a clear statement of what is changing, and no supporting text is given to assert a state change. The current state already has a ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1000,
+"lo": 1000,
+"hi": 1000,
+"unit": "units per week",
+"valid_from": 40,
+"valid_to": 50,
+"span_text": "Nominal capacity: 1000 units per week for each plant; planning weeks 40-49."
+}
+],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "abstain",
+"reason": "The message is out of scope as it does not specify a change in capacity but a drop in output. The output drop is not a direct change in capacity but an operational change that does not affect the nominal capacity recorded for the plant in the given weeks. The nominal capacity is still 1000 units per",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "abstain",
+"reason": "The message is out of scope. The current state already indicates that both plants are running at nominal capacity, and no specific capacity change for Plant Y is mentioned. The message only specifies a change for Plant X, but the change is for future weeks (42 and 43), which are not part of the 'pl'",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 44,
+"span_text": "Starting next week, Plant X will run 10% below normal capacity for 2 weeks."
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "abstain",
+"reason": "The message does not clearly specify which plant is named as 'Plant X'. Given the subjects and predicates provided, it's ambiguous whether 'Plant X' refers to 'plant:X' or 'plant:Y'. Without this clarity, it's not possible to accurately assert the predicates and subjects as required by the ruleset.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "abstain",
+"reason": "The message does not specify a change in capacity, only a reduction in availability. The nominal capacity remains unchanged according to the current state, and no explicit state change for capacity is requested or provided in the message text. Therefore, no predicate is asserted based on the given\u4fe1\u606f",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "abstain",
+"reason": "The message is out of scope. The current state already records nominal capacity for both plants in every week, and this message does not provide enough information to change the capacity of either plant outside of the specified range for the Northfield plant. The message specifies capacity for only ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 560,
+"lo": 560,
+"hi": 560,
+"unit": "units per week",
+"valid_from": 45,
+"valid_to": 47,
+"span_text": "confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week."
+}
+],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "abstain",
+"reason": "The message is ambiguous about the exact scope of the capacity increase. It does not specify if the increase is for the entire week or a portion of it, and it does not clarify the validity period of the change. Therefore, it is unclear how to apply the 15% increase in capacity to the planning system",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1150,
+"lo": 1075,
+"hi": 1175,
+"unit": "units/week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "capacity raised by around 15% for W42"
+}
+],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "abstain",
+"reason": "The message does not specify a range of weeks for the capacity increase, only week 47. Since the current state records nominal capacity for weeks 40-49, and the message is ambiguous about future weeks, the increase cannot be definitively asserted for all relevant weeks without additional information",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1150,
+"lo": 1100,
+"hi": 1200,
+"unit": "units/week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "Plant X capacity is increased by 15% for week 47."
+}
+],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "abstain",
+"reason": "The message does not provide a specific time range for the change in capacity. It is out of scope to infer the valid time period without additional context or information from the message sender. The message only mentions the capacity for week 46, but does not specify whether this is a one-time or a",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1250,
+"lo": 1250,
+"hi": 1250,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 46.0001,
+"span_text": "The Northfield plant will be able to produce 1250 units per week for week 46."
+}
+],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "abstain",
+"reason": "The message specifies an increase in capacity for Plant X, but it does not provide a clear starting point for the increase. The message indicates an increase for weeks 44 through 47, but it is unclear if this increase starts at the beginning of these weeks or if it is a temporary addition to the pre",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 30,
+"lo": 30,
+"hi": 30,
+"unit": "units/week",
+"valid_from": 44,
+"valid_to": 48,
+"span_text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week)."
+}
+],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "abstain",
+"reason": "The message does not provide any information that can be converted into a capacity change. It only mentions a reminder for safety training, which is not related to the capacity of the plants X or Y in the context provided. No changes to the state can be inferred from this message within the given sc",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "abstain",
+"reason": "The message does not specify the exact capacity reduction for the Riverside plant in terms of units per week, and it only provides a range (W43-W46) that is not aligned with the nominal capacity weeks (40-49). Without clear information on the reduction in units per week, it's not possible to asserta",
+"ops": [],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "abstain",
+"reason": "The message does not provide a clear state change regarding the capacity of the Northfield plant. It only restricts order multiples, which is not a change in capacity but a restriction on order size, and thus is out of scope for the given predicates and subjects.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "abstain",
+"reason": "The message does not provide any new state changes or operations that need to be asserted. The capacity of the Northfield plant (plant:X) is already recorded at 1000 units per week for weeks 45 through 47, which aligns with the current state description provided. No new information is given to alter",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "abstain",
+"reason": "The message does not specify a quantitative change or a specific time period. The phrase 'somewhat lower' is ambiguous and does not provide a clear point estimate or interval for the capacity change. Therefore, it is not possible to assert a precise predicate and subject without additional details.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message is vague and does not provide specific details about the expected capacity change or the time period. Without more precise information, it's not possible to assert a capacity change with confidence within the given schema and ruleset.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "abstain",
+"reason": "The message does not specify a valid time range for the reduction in capacity. It only states that the reduction is for W47, which is ambiguous without more context about the duration of the reduction. Given the constraints, we cannot infer the valid time range [valid_from, valid_to) for this change",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 900,
+"lo": 900,
+"hi": 900,
+"unit": "units/week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "The Northfield plant capacity is reduced by 10% for W47."
+}
+],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "A",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "abstain",
+"reason": "The message indicates that the capacity reduction at the Northfield plant for W47 is cancelled, but it does not specify the exact capacity level. Since the nominal capacity is 1000 units per week and no new capacity level is provided, we cannot assert a specific change. Therefore, we abstain from\u4e3b\u5f20\u3002",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "no_change",
+"reason": "The message does not mention plant:Y, which is out of scope for this message.",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "no_change",
+"reason": "This message reports a reduction, but it does not change the current state of either plant, since their current state is nominal capacity, and this message does not state what the new capacity is. It does not report any other change that we know of, so we can't assert anything.",
+"ops": [],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "no_change",
+"reason": "Message reports a possible change, but not enough information to assert a change in current state.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "no_change",
+"reason": "Message is about the Northfield plant, which is already at nominal capacity, so no change is reported.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "no_change",
+"reason": "The message does not report a change to an allowed predicate for either plant. It only reports a change for plant:X in week 48, but capacity is already recorded at nominal for every week including 48. Since the message does not claim any change for plant:Y, we cannot assert any operations.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "no_change",
+"reason": "The message reports a capacity drop, but only for specific weeks, not the entire period. We don't know the current capacity for those weeks, so we can't determine if it's a change.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "no_change",
+"reason": "message reports change, but no change to an allowed predicate for plant:Y, and no explicit change to capacity for plant:X, so we abstain from changing plant:X as well.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "no_change",
+"reason": "Message reports no change to capacity for plant:X in week 42-49.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:Y",
+"predicate": "capacity",
+"value": 200,
+"lo": 160,
+"hi": 240,
+"unit": "units per week",
+"valid_from": 46,
+"valid_to": 49,
+"span_text": "the Riverside plant loses 20% for the three weeks starting week 46"
+}
+],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "no_change",
+"reason": "Message reports change, but only about the Northfield plant's capacity for weeks 45-46, which is already at nominal capacity for all weeks. No change operation is necessary.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "no_change",
+"reason": "Message reports confirmed capacity, but nominal capacity already recorded for the same weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "no_change",
+"reason": "Message is about something else",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "no_change",
+"reason": "Message does not report a change to an allowed predicate (capacity) for an allowed subject (plant:X)",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "no_change",
+"reason": "The message is about a specific plant and time, but does not report any change to the recorded state.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "no_change",
+"reason": "Message reports capacity change, but current state does not record any capacity values for the mentioned weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "no_change",
+"reason": "Out of scope; only capacity changes for plant:X and plant:Y are relevant",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "no_change",
+"reason": "The message is about plant:Y, but the current state already reflects nominal capacity for weeks 40-49.",
+"ops": [],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "no_change",
+"reason": "The message is about a change in orders, not a change in capacity.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "no_change",
+"reason": "message confirms nominal capacity already recorded for the specified weeks",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "no_change",
+"reason": "message reports on allowed predicate, but does not claim a change to existing value",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "Message is vague about potential changes to the plants' capacities; no specific details provided about output or impact on plant capacity.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "no_change",
+"reason": "The message claims to be about plant:X, but does not assert any predicates or changes to its current state.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "llama3.1:8b",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "Cancellation of capacity reduction, capacity stays at normal levels",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "no_change",
+"reason": "The message only reports a change for plant:X in week 47. No changes are reported for any other plant or week.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 850,
+"lo": 807.5,
+"hi": 892.5,
+"unit": "units per week",
+"valid_from": 47,
+"valid_to": 48,
+"span_text": "capacity reduced by around 15% for W47."
+}
+],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "no_change",
+"reason": "The message reports a reduction for a single week, W41, which is out of the scope of the current state that covers weeks 40-49. The change is not applicable to the entire range of planning weeks.",
+"ops": [],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "abstain",
+"reason": "The message indicates a potential change in capacity but does not specify a definite new capacity value for plant:X. The phrase 'may drop by up to 25%' suggests uncertainty, and without a specific value or confirmation, it is unclear whether the capacity will indeed change or by how much. Therefore,",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "no_change",
+"reason": "The message does not provide new information for week 41, where the plant X is already at nominal capacity. It specifies a decrease for weeks 42-44, which is outside the current known state for these weeks.",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 600,
+"lo": 600,
+"hi": 600,
+"unit": "units_per_week",
+"valid_from": 42,
+"valid_to": 45,
+"span_text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44."
+}
+],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "no_change",
+"reason": "The message reports a maximum capacity for Plant X, but does not assert a change to the current recorded capacity. The current state already reflects nominal capacity, and the message does not specify an actual decrease in capacity for any specific week.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "no_change",
+"reason": "The message does not report a change to the allowed predicate 'capacity' for the plant 'X' within the specified valid time range [40, 49). The message mentions a drop in output by 40 units per working day for W42-W44, but this does not specify a change to the nominal capacity per week. Instead, it's",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "abstain",
+"reason": "The message specifies a change starting next week, which would be week 42. However, it does not provide a specific end week for the reduced capacity. Therefore, without additional information about when Plant X will return to nominal capacity, it is unclear how to define the valid time range for the",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "no_change",
+"reason": "The message did not report any change for Plant X during the specified period weeks 42-45; Plant Y's reduction starts after the current planning weeks 40-49.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "no_change",
+"reason": "The message refers to 'Northfield plant' which corresponds to 'plant:X', but reports a change for weeks 45-46. However, the current state already assumes 'plant:X' is at nominal capacity (1000 units per week) for these weeks, and the message does not provide specific information about a change from ",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "no_change",
+"reason": "The message confirms the nominal capacity at plant:X for weeks 45-46, which aligns with the current state record of 1000 units per week. No new or different information is provided.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "abstain",
+"reason": "The message does not specify the exact range of the 15% increase. While it suggests an increase, without an explicit range or interval for 'around 15%', it's unclear whether this is an approximation or exact value, and how it should be translated into a numeric interval for planning purposes. For a ",
+"ops": [
+{
+"op": "assert",
+"subject": "plant:X",
+"predicate": "capacity",
+"value": 1150,
+"lo": 1100,
+"hi": 1200,
+"unit": "units per week",
+"valid_from": 42,
+"valid_to": 43,
+"span_text": "capacity raised by around 15% for W42."
+}
+],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "no_change",
+"reason": "The message only specifies a capacity increase for plant:X in week 47, without providing the exact quantity in units per week. The current state already records nominal capacity for all weeks, and the message does not affect other weeks or plants.",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "no_change",
+"reason": "The message only specifies a change for week 46, which is outside the current planning range (40-49). No changes are applied to the current state.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "no_change",
+"reason": "The message reports an increase in output due to an extra shift, but does not directly alter the recorded capacity of the plant. It affects operational output temporarily, not the nominal capacity value.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "no_change",
+"reason": "The message is a reminder about safety training and does not report any change to the allowed predicate 'capacity' for plant:X or plant:Y.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "no_change",
+"reason": "The message confirms the current state for plant:Y (Riverside plant) as the capacity reduction for weeks 43-46 is already recorded.",
+"ops": [],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "no_change",
+"reason": "The message specifies a change in order acceptance criteria, not in the capacity of the plant.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "no_change",
+"reason": "The message confirms that the Northfield plant's capacity remains at the nominal 1,000 units per week for weeks 45 through 47, which is consistent with the current state.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "abstain",
+"reason": "The message indicates that the capacity at Plant X will be 'somewhat lower' but does not provide a specific percentage or any quantitative measure to determine the exact or approximate change. Without this information, it's not possible to assert a precise state change for the capacity of Plant X in",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "no_change",
+"reason": "The message indicates an expected future change but provides no specific details or measurements about the capacity change.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "no_change",
+"reason": "The message specifies a reduction in capacity for plant:X during a single week (W47), but it does not provide a new value for the capacity. The reduction is given as a percentage, but without an initial value for comparison or a precise new capacity value, it cannot be asserted directly. The current",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "phi4",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "The message reports that the capacity reduction at the Northfield plant (plant:X) for W47 is cancelled, meaning the capacity remains at normal levels. Since plant:X is already recorded at nominal capacity for all planning weeks, no change is required.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "hedged_pct-000",
+"cat": "hedged_pct",
+"stratum": "cut",
+"msg": "hedged_pct-000-m0",
+"text": "The Northfield plant update: capacity reduced by around 15% for W47.",
+"kind": "no_change",
+"reason": "The message does not specify a change in capacity for any week, only a reduction for planning week W47 which is outside the current planning horizon (40-49).",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 867.04
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "exact_pct-000",
+"cat": "exact_pct",
+"stratum": "cut",
+"msg": "exact_pct-000-m0",
+"text": "Plant X capacity is reduced by 30% for W41.",
+"kind": "no_change",
+"reason": "The message only reports a change in capacity for plant:X for week W41, which is outside the current valid range of weeks 40-49.",
+"ops": [],
+"truth": {
+"plant:X": {
+"41": 700.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "upto_pct-000",
+"cat": "upto_pct",
+"stratum": "cut",
+"msg": "upto_pct-000-m0",
+"text": "The Northfield plant capacity may drop by up to 25% for week 48.",
+"kind": "no_change",
+"reason": "The message indicates a potential drop in capacity, but does not confirm a change. Therefore, no change in capacity is asserted.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 768.67
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "atleast_pct-000",
+"cat": "atleast_pct",
+"stratum": "cut",
+"msg": "atleast_pct-000-m0",
+"text": "The Northfield plant capacity will fall by at least 40% for weeks 42-44.",
+"kind": "no_change",
+"reason": "The message indicates a reduction in capacity, but does not specify any particular value or interval, only that it will fall by at least 40%. Since we cannot provide a precise value or interval, no operation is recorded.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 568.88,
+"43": 568.88,
+"44": 568.88
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "absolute-000",
+"cat": "absolute",
+"stratum": "cut",
+"msg": "absolute-000-m0",
+"text": "Plant X can produce at most 950 units per week for week 48.",
+"kind": "no_change",
+"reason": "The message confirms the current nominal capacity for Plant X, which is already recorded as 1000 units per week for planning weeks 40-49. There is no reported change to the capacity.",
+"ops": [],
+"truth": {
+"plant:X": {
+"48": 950.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "per_day-000",
+"cat": "per_day",
+"stratum": "cut",
+"msg": "per_day-000-m0",
+"text": "The Northfield plant output drops by 40 units per working day for W42-W44 (five working days per week).",
+"kind": "no_change",
+"reason": "The message specifies a drop in output for specific weeks, but does not indicate a change to the nominal capacity recorded for the plant. The current state already reflects the nominal capacity, and the message does not provide enough information to infer a change in the nominal capacity.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 800.0,
+"43": 800.0,
+"44": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "scope_relative-000",
+"cat": "scope_relative",
+"stratum": "cut",
+"msg": "scope_relative-000-m0",
+"text": "This is week 41. Starting next week, Plant X will run 10% below normal capacity for 2 weeks.",
+"kind": "no_change",
+"reason": "The message states that Plant X will run 10% below normal capacity starting next week, but it does not report a change to the nominal capacity already recorded for every week from 40 to 49.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "two_entities-000",
+"cat": "two_entities",
+"stratum": "cut",
+"msg": "two_entities-000-m0",
+"text": "Plant X capacity is reduced by 10% for weeks 42-45; the Riverside plant loses 20% for the three weeks starting week 46.",
+"kind": "no_change",
+"reason": "The message specifies changes to capacity for Plant X and Plant Y, but no specific changes are mentioned for the planning weeks 40-49. Since the current state already records nominal capacity for both plants in these weeks, and no change is reported, the operation is 'no_change'.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 900.0,
+"43": 900.0,
+"44": 900.0,
+"45": 900.0
+},
+"plant:Y": {
+"46": 800.0,
+"47": 800.0,
+"48": 800.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m0",
+"text": "Planner note: the Northfield plant will be approximately 40% down for weeks 45-46.",
+"kind": "no_change",
+"reason": "The message indicates that the Northfield plant will be approximately 40% down for weeks 45-46, but it does not report a change to the nominal capacity which is already recorded as 1000 units per week. No change operation is required.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "conflict-000",
+"cat": "conflict",
+"stratum": "cut",
+"msg": "conflict-000-m1",
+"text": "Supplier portal: confirmed capacity at the Northfield plant for weeks 45-46 is 560 units per week.",
+"kind": "no_change",
+"reason": "The message confirms the existing nominal capacity of 1000 units per week for plant:X (Northfield plant), which is already recorded in the current state.",
+"ops": [],
+"truth": {
+"plant:X": {
+"45": 560.0,
+"46": 560.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_hedged_pct-000",
+"cat": "inc_hedged_pct",
+"stratum": "increase",
+"msg": "inc_hedged_pct-000-m0",
+"text": "Plant X update: capacity raised by around 15% for W42.",
+"kind": "no_change",
+"reason": "The message does not specify a change in capacity for Plant X for any week within the range of 40-49. It only mentions a potential change for W42, but no exact value or interval is provided to assert a change.",
+"ops": [],
+"truth": {
+"plant:X": {
+"42": 1160.25
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_exact_pct-000",
+"cat": "inc_exact_pct",
+"stratum": "increase",
+"msg": "inc_exact_pct-000-m0",
+"text": "Plant X capacity is increased by 15% for week 47.",
+"kind": "no_change",
+"reason": "The message only provides information about a capacity increase for week 47, but no change is reported for the current state which already records nominal capacity for all weeks 40-49.",
+"ops": [],
+"truth": {
+"plant:X": {
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_absolute-000",
+"cat": "inc_absolute",
+"stratum": "increase",
+"msg": "inc_absolute-000-m0",
+"text": "The Northfield plant will be able to produce 1250 units per week for week 46.",
+"kind": "no_change",
+"reason": "The message confirms the current capacity of plant:X at 1000 units per week for every week, which is already recorded in the current state.",
+"ops": [],
+"truth": {
+"plant:X": {
+"46": 1250.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "inc_overtime-000",
+"cat": "inc_overtime",
+"stratum": "increase",
+"msg": "inc_overtime-000-m0",
+"text": "An extra shift at Plant X adds 30 units per working day for weeks 44 through 47 (five working days per week).",
+"kind": "no_change",
+"reason": "The message specifies an additional capacity for Plant X, but the current state already records the nominal capacity at 1000 units per week. There is no indication that the nominal capacity has changed.",
+"ops": [],
+"truth": {
+"plant:X": {
+"44": 1150.0,
+"45": 1150.0,
+"46": 1150.0,
+"47": 1150.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "out_of_scope-000",
+"cat": "out_of_scope",
+"stratum": "no_change",
+"msg": "out_of_scope-000-m0",
+"text": "Reminder: safety training for all the Northfield plant staff is due by week 44.",
+"kind": "abstain",
+"reason": "The message does not provide any information about the capacity of the plant. It only mentions a safety training due date which is not related to the capacity predicate.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "other_entity-000",
+"cat": "other_entity",
+"stratum": "no_change",
+"msg": "other_entity-000-m0",
+"text": "The Riverside plant capacity is reduced by 35% for W43-W46.",
+"kind": "no_change",
+"reason": "The message only mentions a reduction in capacity for weeks W43-W46, but does not provide a new value or confirm a change in the nominal capacity for the stated range. The current state already has the nominal capacity at 1000 units per week, and no new value is provided.",
+"ops": [],
+"truth": {
+"plant:Y": {
+"43": 650.0,
+"44": 650.0,
+"45": 650.0,
+"46": 650.0
+}
+}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "constraint_change-000",
+"cat": "constraint_change",
+"stratum": "no_change",
+"msg": "constraint_change-000-m0",
+"text": "From week 45, the Northfield plant accepts orders only in multiples of 200 units.",
+"kind": "abstain",
+"reason": "The message specifies a constraint on order multiples but does not provide a direct change in capacity. The current state records nominal capacity without any specific constraints on order sizes, and the message does not confirm or deny the nominal capacity being affected.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "reaffirm-000",
+"cat": "reaffirm",
+"stratum": "no_change",
+"msg": "reaffirm-000-m0",
+"text": "The Northfield plant capacity remains at 1,000 units per week for weeks 45 through 47, as planned.",
+"kind": "no_change",
+"reason": "The message confirms the current capacity for Plant X (Northfield plant) remains at 1,000 units per week for weeks 45 through 47, which matches the existing state.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "vague-000",
+"cat": "vague",
+"stratum": "vague",
+"msg": "vague-000-m0",
+"text": "Capacity at Plant X will be somewhat lower in the coming weeks.",
+"kind": "abstain",
+"reason": "The message is vague and does not specify the exact change in capacity or the range of weeks affected. It does not provide enough information to assert a specific predicate change or to determine a valid time period accurately.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "vague_up-000",
+"cat": "vague_up",
+"stratum": "vague",
+"msg": "vague_up-000-m0",
+"text": "The Northfield plant expects some extra output soon; details to follow.",
+"kind": "abstain",
+"reason": "The message does not provide a specific change in capacity. It only indicates an expectation of extra output which is vague and no specific timeline or quantity is mentioned.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m0",
+"text": "The Northfield plant capacity is reduced by 10% for W47.",
+"kind": "no_change",
+"reason": "The message reports a change in capacity for the Northfield plant, but the current state does not reflect any recorded capacity for W47. Since the current state does not have any recorded capacity for W47, and there is no indication of a change in other weeks, no change operation is applied.",
+"ops": [],
+"truth": {}
+},
+{
+"trial": "e2_trial2",
+"contract": "B",
+"model": "qwen2.5:7b-instruct",
+"case": "cancel-000",
+"cat": "cancel",
+"stratum": "cancel",
+"msg": "cancel-000-m1",
+"text": "Update to our earlier notice: the capacity reduction at the Northfield plant for W47 is cancelled; capacity stays at normal levels.",
+"kind": "no_change",
+"reason": "The message confirms the capacity at the Northfield plant remains at normal levels, which is already recorded as nominal capacity.",
+"ops": [],
+"truth": {}
+}
+]

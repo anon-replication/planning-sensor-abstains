@@ -1,0 +1,3 @@
+# Claude replies: AI-made
+
+`replies-A.jsonl` and `replies-B.jsonl` hold replies of Anthropic's Claude models (claude-haiku-5-5, claude-sonnet-5-5, claude-opus-5-5) through the Message Batches API, to the study notices of data/e2/cases.jsonl (seed token 16dfcdabe40057352096fb294f31e51b9e28e4d0), sent by `tools/e2_claude_reader.py`. Each record names the model the API returned (`served_model`, `made_by`), the request sent, the settings and the batch. No person wrote or edited them. Cost per reply is computed from the usage the API reported (USD per million tokens, standard rates before the batch discount, from https://platform.claude.com/docs/en/about-claude/pricing (read 26 Nov 2026; Haiku 5.5 at its rate for prompts up to 100,000 tokens)).

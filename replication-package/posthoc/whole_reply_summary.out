@@ -1,0 +1,36 @@
+== Llama primary: P0 reading=0.521;no_change=1.000;none=0.350; per-key 0.1600, whole 0.1593; queries 0.8354 -> 0.8354
+   whole minus per_key      -0.0008 [-0.0020, +0.0000]
+   whole minus keep         -0.1205 [-0.1638, -0.0790]
+   whole minus always_hold  +0.0039 [-0.0025, +0.0109]
+   whole minus signal_query +0.0121 [+0.0063, +0.0184]
+   288 grid vs per_key     : better 4, comparable 279, worse 5; range -0.0029..+0.0055; free 3/139/2, fee 1/140/3
+   288 grid vs always_hold : better 110, comparable 68, worse 110; range -0.0552..+0.0394; free 0/36/108, fee 110/32/2
+   288 grid vs signal_query: better 90, comparable 69, worse 129; range -0.0470..+0.0409; free 0/36/108, fee 90/33/21
+   relative reduction vs per-key: median 0.0%, max 1.2%
+== Phi-4 primary: P0 reading=0.807;no_change=1.000;none=1.000; per-key 0.0556, whole 0.0556; queries 0.4503 -> 0.4503
+   whole minus per_key      +0.0000 [+0.0000, +0.0000]
+   whole minus keep         -0.0402 [-0.0779, -0.0073]
+   whole minus always_hold  -0.0211 [-0.0277, -0.0118]
+   whole minus signal_query -0.0079 [-0.0150, +0.0017]
+   288 grid vs per_key     : better 0, comparable 288, worse 0; range +0.0000..+0.0000; free 0/144/0, fee 0/144/0
+   288 grid vs always_hold : better 144, comparable 136, worse 8; range -0.0498..+0.0071; free 0/136/8, fee 144/0/0
+   288 grid vs signal_query: better 131, comparable 149, worse 8; range -0.0359..+0.0071; free 0/136/8, fee 131/13/0
+   relative reduction vs per-key: median 0.0%, max 0.0%
+== Qwen primary: P0 reading=0.535;no_change=1.000;none=0.811; per-key 0.1984, whole 0.1984; queries 0.559 -> 0.559
+   whole minus per_key      +0.0000 [+0.0000, +0.0000]
+   whole minus keep         -0.1053 [-0.1587, -0.0591]
+   whole minus always_hold  -0.0117 [-0.0203, -0.0009]
+   whole minus signal_query -0.0071 [-0.0157, +0.0043]
+   288 grid vs per_key     : better 0, comparable 286, worse 2; range -0.0049..+0.0023; free 0/142/2, fee 0/144/0
+   288 grid vs always_hold : better 274, comparable 14, worse 0; range -0.0743..+0.0010; free 130/14/0, fee 144/0/0
+   288 grid vs signal_query: better 266, comparable 22, worse 0; range -0.0697..+0.0010; free 130/14/0, fee 136/8/0
+   relative reduction vs per-key: median 0.0%, max 2.3%
+== Laya primary: P0 low=1.000;middle=1.000;high=0.446;none=0.000; per-key 0.1862, whole 0.1933; queries 1.0 -> 1.0
+   whole minus per_key      +0.0071 [+0.0019, +0.0128]
+   whole minus keep         -0.3438 [-0.3817, -0.3058]
+   whole minus always_hold  +0.0138 [+0.0060, +0.0226]
+   whole minus signal_query +0.0138 [+0.0060, +0.0226]
+   288 grid vs per_key     : better 24, comparable 216, worse 48; range -0.0135..+0.0196; free 12/108/24, fee 12/108/24
+   288 grid vs always_hold : better 58, comparable 127, worse 103; range -0.0452..+0.0385; free 0/91/53, fee 58/36/50
+   288 grid vs signal_query: better 58, comparable 127, worse 103; range -0.0452..+0.0385; free 0/91/53, fee 58/36/50
+   relative reduction vs per-key: median 0.0%, max 4.5%

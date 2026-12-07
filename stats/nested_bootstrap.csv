@@ -1,0 +1,34 @@
+# Exploratory (after the results were known): rule minus comparator at the primary several-epoch
+# setting; 'study' = the paper's interval (calibration fixed, reproduced exactly); 'nested' = calibration
+# notices also resampled within strata and the rule refitted each draw (2000 draws; test seed 20261125,
+# calibration seed 20261128). share_below_0 = share of nested draws with the rule lower.
+# Made by nested_bootstrap.py from stored replies (AI-made: every reply is a model's); no model calls.
+reader,comparator,diff,study_lo,study_hi,nested_lo,nested_hi,share_below_0
+Llama 3.1 8B,keep,-0.11970,-0.16302,-0.07848,-0.15981,-0.04598,0.9995
+Llama 3.1 8B,always_hold,0.00460,-0.00196,0.01187,-0.00710,0.06384,0.1615
+Llama 3.1 8B,confirm_wait,-0.01240,-0.01870,-0.00595,-0.02427,0.04592,0.5465
+Llama 3.1 8B,hedge_now,-0.23161,-0.26232,-0.20052,-0.26018,-0.17228,1.0000
+Phi-4 14B,keep,-0.04021,-0.07793,-0.00732,-0.07672,0.00088,0.9675
+Phi-4 14B,always_hold,-0.02107,-0.02768,-0.01185,-0.02857,0.01836,0.9405
+Phi-4 14B,confirm_wait,-0.04400,-0.05147,-0.03467,-0.05207,-0.00321,0.9810
+Phi-4 14B,hedge_now,-0.25491,-0.28599,-0.22501,-0.28582,-0.20811,1.0000
+Qwen2.5 7B,keep,-0.10527,-0.15869,-0.05912,-0.15425,-0.05161,1.0000
+Qwen2.5 7B,always_hold,-0.01174,-0.02030,-0.00092,-0.01848,0.01225,0.8425
+Qwen2.5 7B,confirm_wait,-0.02809,-0.03814,-0.01548,-0.03630,-0.00321,0.9865
+Qwen2.5 7B,hedge_now,-0.19289,-0.22703,-0.15812,-0.22442,-0.15217,1.0000
+Laya,keep,-0.35089,-0.38749,-0.31396,-0.38807,-0.30933,1.0000
+Laya,always_hold,0.00670,0.00324,0.01040,0.00001,0.02704,0.0215
+Laya,confirm_wait,-0.03824,-0.04403,-0.03238,-0.04688,-0.01872,0.9990
+Laya,hedge_now,-0.46874,-0.51957,-0.41827,-0.51854,-0.41560,1.0000
+Haiku 5.5,keep,0.00000,0.00000,0.00000,0.00000,0.00000,0.0000
+Haiku 5.5,always_hold,-0.04799,-0.05000,-0.04398,-0.05000,-0.04398,1.0000
+Haiku 5.5,confirm_wait,-0.07139,-0.07615,-0.06528,-0.07615,-0.06528,1.0000
+Haiku 5.5,hedge_now,-0.28218,-0.31222,-0.25403,-0.31222,-0.25403,1.0000
+Opus 5.5,keep,0.00250,-0.00121,0.00435,-0.00121,0.00865,0.0525
+Opus 5.5,always_hold,-0.04550,-0.04565,-0.04519,-0.05000,-0.04135,1.0000
+Opus 5.5,confirm_wait,-0.06901,-0.07230,-0.06589,-0.07403,-0.06298,1.0000
+Opus 5.5,hedge_now,-0.28353,-0.31239,-0.25637,-0.31205,-0.25515,1.0000
+Sonnet 5.5,keep,0.00000,0.00000,0.00000,0.00000,0.00000,0.0000
+Sonnet 5.5,always_hold,-0.05000,-0.05000,-0.05000,-0.05000,-0.05000,1.0000
+Sonnet 5.5,confirm_wait,-0.07412,-0.07728,-0.07121,-0.07728,-0.07121,1.0000
+Sonnet 5.5,hedge_now,-0.28758,-0.31654,-0.26083,-0.31654,-0.26083,1.0000

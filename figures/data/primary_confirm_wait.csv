@@ -1,0 +1,11 @@
+# ICAPS-27 study, contract B, test notices, primary several-epoch setting (rho=0.5, s=0.2, c=0.002, kappa=0.05, lambda=5, test share).
+# rule minus confirm_wait: point difference and paired 95% bootstrap interval (2,000 resamples of test notices, repeats kept together, rule at its calibration estimates).
+# Source: replication-package/results/e2/analysis.json, readers.*.H2.primary.rule_minus.confirm_wait; reshaped by extract_primary.py (values copied as text).
+reader,diff,lo,hi
+Llama 3.1 8B,-0.0124,-0.0187,-0.00595
+Phi-4 14B,-0.044,-0.05147,-0.03467
+Qwen2.5 7B,-0.02809,-0.03814,-0.01548
+Laya,-0.03824,-0.04403,-0.03238
+Haiku 5.5,-0.07139,-0.07615,-0.06528
+Sonnet 5.5,-0.07412,-0.07728,-0.07121
+Opus 5.5,-0.06901,-0.0723,-0.06589

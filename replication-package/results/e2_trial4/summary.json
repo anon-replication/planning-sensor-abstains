@@ -1,0 +1,215 @@
+{
+ "contract_B_rule": "- If the message reports no change to an allowed predicate (it is about something else, or it confirms a value already recorded), return kind=\"no_change\" with a reason and no operations. Judge from the message, not from the current state. If the message reports a change, even an approximate or partial one, do not use no_change.",
+ "manifest": "trial:0c3a2a2408d37cf3",
+ "models": {
+  "llama3.1:8b": {
+   "A": {
+    "cancel_message_kinds": {
+     "delta": 2
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 4
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "abstain": 2,
+      "delta": 6
+     },
+     "vague": {
+      "abstain": 2,
+      "delta": 2
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 3.0,
+    "seconds_total": 153.7,
+    "stop_reasons": {
+     "stop": 44
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "delta": 1,
+     "no_change": 1
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 3,
+      "no_change": 1
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "delta": 3,
+      "no_change": 5
+     },
+     "vague": {
+      "abstain": 1,
+      "delta": 2,
+      "no_change": 1
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 3.0,
+    "seconds_total": 137.1,
+    "stop_reasons": {
+     "stop": 44
+    }
+   }
+  },
+  "phi4": {
+   "A": {
+    "cancel_message_kinds": {
+     "delta": 2
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 4
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "abstain": 4,
+      "delta": 4
+     },
+     "vague": {
+      "abstain": 4
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 6.7,
+    "seconds_total": 284.0,
+    "stop_reasons": {
+     "stop": 44
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "delta": 2
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 4
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "delta": 2,
+      "no_change": 6
+     },
+     "vague": {
+      "abstain": 3,
+      "no_change": 1
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 6.4,
+    "seconds_total": 268.7,
+    "stop_reasons": {
+     "stop": 44
+    }
+   }
+  },
+  "qwen2.5:7b-instruct": {
+   "A": {
+    "cancel_message_kinds": {
+     "delta": 2
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 4
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "abstain": 3,
+      "delta": 5
+     },
+     "vague": {
+      "abstain": 3,
+      "delta": 1
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 3.0,
+    "seconds_total": 137.5,
+    "stop_reasons": {
+     "stop": 44
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "delta": 2
+    },
+    "change_replies": 28,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "delta": 4
+     },
+     "cut": {
+      "delta": 20
+     },
+     "increase": {
+      "delta": 8
+     },
+     "no_change": {
+      "abstain": 3,
+      "delta": 2,
+      "no_change": 3
+     },
+     "vague": {
+      "abstain": 2,
+      "delta": 2
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 44,
+    "seconds_median": 3.3,
+    "seconds_total": 137.2,
+    "stop_reasons": {
+     "stop": 44
+    }
+   }
+  }
+ },
+ "per_category": 2,
+ "trial_token": "e2-trial-2026-11-25-d"
+}

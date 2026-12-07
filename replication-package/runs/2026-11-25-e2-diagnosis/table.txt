@@ -1,0 +1,35 @@
+kinds: de=delta no=no_change ab=abstain in=invalid; change = 10 cut + 4 increase messages per model
+
+## llama3.1:8b
+variant                   change            quiet             vague             cancel-m0(cut)    cancel-m1         
+A (stored)                ab9 de5           ab3 de1           ab2               ab1               ab1               
+B (stored)                no14              no4               ab1 no1           no1               no1               
+A_schemaInPrompt          de14              ab1 de3           ab1 de1           de1               de1               
+B_flag                    ab5 de1 no8       ab2 no2           ab2               ab1               ab1               
+B_kindsListed             de14              ab1 de2 no1       de1 no1           de1               de1               
+B_noRule                  ab9 de4 no1       ab2 de1 no1       ab2               ab1               ab1               
+B_noState                 ab1 no13          no4               ab1 no1           no1               no1               
+B_reasonFirst             ab3 no11          ab2 no2           ab2               no1               no1               
+B_schemaInPrompt          de14              de2 no2           ab1 de1           de1               de1               
+
+## phi4
+variant                   change            quiet             vague             cancel-m0(cut)    cancel-m1         
+A (stored)                ab5 de9           ab3 de1           ab2               ab1               de1               
+B (stored)                ab3 no11          no4               ab1 no1           no1               no1               
+B_kindsListed             de14              ab1 de1 no2       ab2               de1               de1               
+B_noRule                  ab5 de9           ab3 de1           ab2               ab1               de1               
+B_reasonFirst             ab2 de7 no5       de1 no3           ab2               de1               no1               
+
+## qwen2.5:7b-instruct
+variant                   change            quiet             vague             cancel-m0(cut)    cancel-m1         
+A (stored)                ab14              ab4               ab2               ab1               ab1               
+B (stored)                no14              ab2 no2           ab2               no1               no1               
+A_schemaInPrompt          de14              ab1 de3           ab1 de1           de1               de1               
+B_flag                    ab6 no8           no4               no2               ab1               no1               
+B_kindsListed             de14              de1 no3           ab2               de1               de1               
+B_noRule                  ab14              ab4               ab2               ab1               ab1               
+B_noState                 no14              ab1 no3           ab2               no1               no1               
+B_reasonFirst             de12 no2          ab1 de1 no2       ab2               de1               no1               
+B_schemaInPrompt          de14              de2 no2           de2               de1               de1               
+
+first key in reply text: {('A (stored)', 'kind'): 66, ('B (stored)', 'kind'): 66, ('A_schemaInPrompt', 'kind'): 44, ('B_flag', 'kind'): 44, ('B_kindsListed', 'kind'): 66, ('B_noRule', 'kind'): 66, ('B_noState', 'kind'): 44, ('B_reasonFirst', 'reason'): 66, ('B_schemaInPrompt', 'kind'): 44}

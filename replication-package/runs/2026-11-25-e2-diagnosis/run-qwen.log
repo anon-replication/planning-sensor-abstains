@@ -1,0 +1,12 @@
+B_noRule qwen2.5:7b-instruct: thermal 1, swap 11635.5 MB, calls so far 138
+B_noRule qwen2.5:7b-instruct: done, calls so far 160
+B_reasonFirst qwen2.5:7b-instruct: thermal 1, swap 11627.5 MB, calls so far 160
+B_reasonFirst qwen2.5:7b-instruct: done, calls so far 182
+B_noState qwen2.5:7b-instruct: thermal 1, swap 11619.5 MB, calls so far 182
+B_noState qwen2.5:7b-instruct: done, calls so far 204
+B_schemaInPrompt qwen2.5:7b-instruct: thermal 1, swap 11611.5 MB, calls so far 204
+B_schemaInPrompt qwen2.5:7b-instruct: done, calls so far 226
+B_kindsListed qwen2.5:7b-instruct: thermal 1, swap 11611.5 MB, calls so far 226
+B_kindsListed qwen2.5:7b-instruct: done, calls so far 248
+A_schemaInPrompt qwen2.5:7b-instruct: thermal 1, swap 11603.5 MB, calls so far 248
+A_schemaInPrompt qwen2.5:7b-instruct: done, calls so far 270

@@ -1,0 +1,134 @@
+claude-haiku-5-5: available; input tokens on 32 sample requests mean 1603.3, max 1682
+claude-sonnet-5-5: available; input tokens on 32 sample requests mean 1603.3, max 1682
+claude-opus-5-5: available; input tokens on 32 sample requests mean 1604.3, max 1683
+batch msgbatch_018ssBL2E6thGFEZ8A646Zpu stored, $0.0099; $0.0252 spent of $40.00
+claude-haiku-5-5: batch msgbatch_01FD8Zmc6KA6oh14J4AtAoRv with 8 requests submitted (worst case $0.00)
+batch msgbatch_01FD8Zmc6KA6oh14J4AtAoRv stored, $0.0011; $0.0263 spent of $40.00
+claude-sonnet-5-5: batch msgbatch_01Fz3NpUXqdt85fUXBTroovD with 80 requests submitted (worst case $0.59)
+batch msgbatch_01Fz3NpUXqdt85fUXBTroovD stored, $0.1924; $0.2188 spent of $40.00
+claude-sonnet-5-5: batch msgbatch_01C67rbEUBycnABsT1qaJNjf with 8 requests submitted (worst case $0.06)
+batch msgbatch_01C67rbEUBycnABsT1qaJNjf stored, $0.0210; $0.2397 spent of $40.00
+claude-opus-5-5: batch msgbatch_01MWsQAD5M7gLTYVNcjwAsf2 with 80 requests submitted (worst case $1.99)
+batch msgbatch_01MWsQAD5M7gLTYVNcjwAsf2 stored, $0.3844; $0.6241 spent of $40.00
+claude-opus-5-5: batch msgbatch_017EMcJCSAEDKkHYqMBHspy4 with 8 requests submitted (worst case $0.20)
+batch msgbatch_017EMcJCSAEDKkHYqMBHspy4 stored, $0.0413; $0.6654 spent of $40.00
+done: $0.6654 spent here, $0.6654 with the study, of a $40.00 cap
+{
+ "claude-haiku-5-5/A": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 34,
+   "abstain": 10
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 180.0,
+  "max_output_tokens": 314,
+  "cost_usd": 0.0054
+ },
+ "claude-sonnet-5-5/A": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 35,
+   "abstain": 9
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 165.1,
+  "max_output_tokens": 306,
+  "cost_usd": 0.1052
+ },
+ "claude-opus-5-5/A": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 35,
+   "abstain": 9
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 164.7,
+  "max_output_tokens": 386,
+  "cost_usd": 0.2104
+ },
+ "claude-haiku-5-5/B": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 34,
+   "abstain": 4,
+   "no_change": 6
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 173.2,
+  "max_output_tokens": 318,
+  "cost_usd": 0.0056
+ },
+ "claude-sonnet-5-5/B": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 34,
+   "abstain": 4,
+   "no_change": 6
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 157.8,
+  "max_output_tokens": 295,
+  "cost_usd": 0.1082
+ },
+ "claude-opus-5-5/B": {
+  "stored": 44,
+  "planned": 44,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 44
+  },
+  "kinds": {
+   "delta": 34,
+   "abstain": 4,
+   "no_change": 6
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 155.2,
+  "max_output_tokens": 377,
+  "cost_usd": 0.2153
+ }
+}

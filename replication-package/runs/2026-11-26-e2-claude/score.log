@@ -1,0 +1,31 @@
+claude-haiku-5-5/A/primary done
+claude-opus-5-5/A/primary done
+claude-sonnet-5-5/A/primary done
+claude-haiku-5-5/A/vague_variant done
+claude-opus-5-5/A/vague_variant done
+claude-sonnet-5-5/A/vague_variant done
+claude-haiku-5-5/B/primary done
+claude-opus-5-5/B/primary done
+claude-sonnet-5-5/B/primary done
+claude-haiku-5-5/B/vague_variant done
+claude-opus-5-5/B/vague_variant done
+claude-sonnet-5-5/B/vague_variant done
+{
+ "a_no_change_on_quiet_under_B": {
+  "claude-haiku-5-5/B/primary": 6,
+  "claude-opus-5-5/B/primary": 6,
+  "claude-sonnet-5-5/B/primary": 6
+ },
+ "b_readers_where_rule_beats_both_somewhere": [
+  "claude-haiku-5-5/A/primary",
+  "claude-opus-5-5/A/primary",
+  "claude-sonnet-5-5/A/primary",
+  "claude-haiku-5-5/B/primary",
+  "claude-opus-5-5/B/primary",
+  "claude-sonnet-5-5/B/primary"
+ ],
+ "c_readers_with_both_regimes": {
+  "domain": [],
+  "floor": []
+ }
+}

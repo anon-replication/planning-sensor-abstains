@@ -1,0 +1,4 @@
+B_flag qwen2.5:7b-instruct: thermal 1, swap 11595.5 MB, calls so far 270
+B_flag qwen2.5:7b-instruct: done, calls so far 292
+B_flag llama3.1:8b: thermal 1, swap 11563.5 MB, calls so far 292
+B_flag llama3.1:8b: done, calls so far 314

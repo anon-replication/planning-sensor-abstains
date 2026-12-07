@@ -1,0 +1,11 @@
+# ICAPS-27 study, contract B, test notices, primary several-epoch setting (rho=0.5, s=0.2, c=0.002, kappa=0.05, lambda=5, test share).
+# rule minus always_hold: point difference and paired 95% bootstrap interval (2,000 resamples of test notices, repeats kept together, rule at its calibration estimates).
+# Source: replication-package/results/e2/analysis.json, readers.*.H2.primary.rule_minus.always_hold; reshaped by extract_primary.py (values copied as text).
+reader,diff,lo,hi
+Llama 3.1 8B,0.0046,-0.00196,0.01187
+Phi-4 14B,-0.02107,-0.02768,-0.01185
+Qwen2.5 7B,-0.01174,-0.0203,-0.00092
+Laya,0.0067,0.00324,0.0104
+Haiku 5.5,-0.04799,-0.05,-0.04398
+Sonnet 5.5,-0.05,-0.05,-0.05
+Opus 5.5,-0.0455,-0.04565,-0.04519

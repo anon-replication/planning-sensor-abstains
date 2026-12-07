@@ -1,0 +1,5 @@
+claude-haiku-5-5: available; input tokens on 32 sample requests mean 1606.0, max 1689
+claude-sonnet-5-5: available; input tokens on 32 sample requests mean 1606.0, max 1689
+claude-opus-5-5: available; input tokens on 32 sample requests mean 1607.0, max 1690
+a batch submission ended without an answer less than 5 minutes ago; run again after that, so the account's batch list is complete
+exit 1

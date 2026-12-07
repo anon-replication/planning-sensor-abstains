@@ -1,0 +1,78 @@
+{
+ "tool": "avoid-wasted-runs",
+ "check": {
+  "at": "2026-11-27T00:41:40+00:00",
+  "provider": "anthropic",
+  "models": [
+   "claude-haiku-5-5",
+   "claude-sonnet-5-5",
+   "claude-opus-5-5"
+  ],
+  "requests_sha256": "abf6bf927dc257270a38106ad5fae551cdc95c1d8f46e7773f6cec7d50d2cbb4",
+  "cap_usd": 40.0,
+  "verdict": "pass",
+  "checks": [
+   {
+    "name": "key present",
+    "model": null,
+    "status": "pass",
+    "detail": "ANTHROPIC_API_KEY found (not shown)"
+   },
+   {
+    "name": "model exists",
+    "model": "claude-haiku-5-5",
+    "status": "pass",
+    "detail": "the key works and the model id is known"
+   },
+   {
+    "name": "input tokens",
+    "model": "claude-haiku-5-5",
+    "status": "pass",
+    "detail": "counted by the API: mean 1604.3, max 1683 on 32 requests; within the assumed 2200",
+    "counts": {
+     "mean": 1604.3,
+     "max": 1683,
+     "n": 32,
+     "rough": false
+    }
+   },
+   {
+    "name": "model exists",
+    "model": "claude-sonnet-5-5",
+    "status": "pass",
+    "detail": "the key works and the model id is known"
+   },
+   {
+    "name": "input tokens",
+    "model": "claude-sonnet-5-5",
+    "status": "pass",
+    "detail": "counted by the API: mean 1604.3, max 1683 on 32 requests; within the assumed 2200",
+    "counts": {
+     "mean": 1604.3,
+     "max": 1683,
+     "n": 32,
+     "rough": false
+    }
+   },
+   {
+    "name": "model exists",
+    "model": "claude-opus-5-5",
+    "status": "pass",
+    "detail": "the key works and the model id is known"
+   },
+   {
+    "name": "input tokens",
+    "model": "claude-opus-5-5",
+    "status": "pass",
+    "detail": "counted by the API: mean 1604.3, max 1683 on 32 requests; within the assumed 2200",
+    "counts": {
+     "mean": 1604.3,
+     "max": 1683,
+     "n": 32,
+     "rough": false
+    }
+   }
+  ]
+ },
+ "verdict": "pass"
+}

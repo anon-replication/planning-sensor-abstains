@@ -1,0 +1,128 @@
+Llama  primary  selective vs unconditional query   -0.0082 [-0.0104, -0.0061]
+Llama  primary  calibrated vs fixed responses      +0.0128 [+0.0068, +0.0193]
+Llama  primary  calibrated vs reply-type query     +0.0000 [+0.0000, +0.0000]
+Llama  primary  reply-type selectivity alone       -0.0082 [-0.0104, -0.0061]
+Llama  primary  immediate hedge vs waiting         +0.0000 [+0.0000, +0.0000]
+Llama  primary  whole reply vs per key             -0.0007 [-0.0020, +0.0000]
+Llama  primary  rule vs calibration-free policy    +0.0128 [+0.0068, +0.0193]
+Llama  primary  rule vs keep                       -0.1197 [-0.1630, -0.0785]
+Llama  mean paid selective vs unconditional query   -0.0240 [-0.0269, -0.0208]  (settings clearly below/above: 141/0)
+Llama  mean paid calibrated vs fixed responses      +0.0052 [+0.0016, +0.0091]  (settings clearly below/above: 0/108)
+Llama  mean paid calibrated vs reply-type query     -0.0111 [-0.0142, -0.0080]  (settings clearly below/above: 111/0)
+Llama  mean paid reply-type selectivity alone       -0.0128 [-0.0162, -0.0094]  (settings clearly below/above: 144/0)
+Llama  mean paid immediate hedge vs waiting         +0.0002 [+0.0001, +0.0003]  (settings clearly below/above: 0/5)
+Llama  mean paid whole reply vs per key             +0.0001 [-0.0001, +0.0002]  (settings clearly below/above: 1/14)
+Llama  mean paid rule vs calibration-free policy    -0.0059 [-0.0113, -0.0008]  (settings clearly below/above: 90/21)
+Llama  mean paid rule vs keep                       -0.0279 [-0.0430, -0.0126]  (settings clearly below/above: 75/3)
+Llama  mean free selective vs unconditional query   +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Llama  mean free calibrated vs fixed responses      +0.0052 [+0.0016, +0.0091]  (settings clearly below/above: 0/108)
+Llama  mean free calibrated vs reply-type query     +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Llama  mean free reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Llama  mean free immediate hedge vs waiting         +0.0006 [+0.0001, +0.0012]  (settings clearly below/above: 1/72)
+Llama  mean free whole reply vs per key             +0.0000 [-0.0001, +0.0001]  (settings clearly below/above: 4/41)
+Llama  mean free rule vs calibration-free policy    +0.0052 [+0.0016, +0.0091]  (settings clearly below/above: 0/108)
+Llama  mean free rule vs keep                       -0.0540 [-0.0695, -0.0382]  (settings clearly below/above: 141/0)
+Llama  nested   selective vs unconditional query   [-0.0145, -0.0037]  (500 draws: calibration and test resampled)
+Llama  nested   calibrated vs fixed responses      [+0.0020, +0.0710]  (500 draws: calibration and test resampled)
+Llama  nested   calibrated vs reply-type query     [-0.0058, +0.0039]  (500 draws: calibration and test resampled)
+Llama  nested   reply-type selectivity alone       [-0.0104, -0.0062]  (500 draws: calibration and test resampled)
+Llama  nested   immediate hedge vs waiting         [-0.0006, +0.0220]  (500 draws: calibration and test resampled)
+Llama  nested   whole reply vs per key             [-0.0053, +0.0101]  (500 draws: calibration and test resampled)
+Llama  nested   rule vs calibration-free policy    [+0.0013, +0.0700]  (500 draws: calibration and test resampled)
+Llama  nested   rule vs keep                       [-0.1618, -0.0459]  (500 draws: calibration and test resampled)
+Phi-4  primary  selective vs unconditional query   -0.0210 [-0.0276, -0.0118]
+Phi-4  primary  calibrated vs fixed responses      -0.0000 [-0.0001, +0.0000]
+Phi-4  primary  calibrated vs reply-type query     -0.0078 [-0.0149, +0.0017]
+Phi-4  primary  reply-type selectivity alone       -0.0132 [-0.0152, -0.0109]
+Phi-4  primary  immediate hedge vs waiting         -0.0000 [-0.0001, +0.0000]
+Phi-4  primary  whole reply vs per key             +0.0000 [+0.0000, +0.0000]
+Phi-4  primary  rule vs calibration-free policy    -0.0079 [-0.0150, +0.0017]
+Phi-4  primary  rule vs keep                       -0.0402 [-0.0779, -0.0073]
+Phi-4  mean paid selective vs unconditional query   -0.0395 [-0.0415, -0.0366]  (settings clearly below/above: 144/0)
+Phi-4  mean paid calibrated vs fixed responses      +0.0001 [-0.0009, +0.0009]  (settings clearly below/above: 0/3)
+Phi-4  mean paid calibrated vs reply-type query     -0.0189 [-0.0230, -0.0146]  (settings clearly below/above: 133/0)
+Phi-4  mean paid reply-type selectivity alone       -0.0206 [-0.0237, -0.0170]  (settings clearly below/above: 144/0)
+Phi-4  mean paid immediate hedge vs waiting         -0.0000 [-0.0001, +0.0000]  (settings clearly below/above: 0/3)
+Phi-4  mean paid whole reply vs per key             +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Phi-4  mean paid rule vs calibration-free policy    -0.0188 [-0.0229, -0.0146]  (settings clearly below/above: 131/0)
+Phi-4  mean paid rule vs keep                       -0.0091 [-0.0199, -0.0000]  (settings clearly below/above: 30/12)
+Phi-4  mean free selective vs unconditional query   +0.0011 [+0.0000, +0.0032]  (settings clearly below/above: 0/0)
+Phi-4  mean free calibrated vs fixed responses      +0.0001 [-0.0009, +0.0009]  (settings clearly below/above: 0/3)
+Phi-4  mean free calibrated vs reply-type query     +0.0011 [+0.0000, +0.0032]  (settings clearly below/above: 0/0)
+Phi-4  mean free reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Phi-4  mean free immediate hedge vs waiting         -0.0002 [-0.0006, +0.0001]  (settings clearly below/above: 0/3)
+Phi-4  mean free whole reply vs per key             +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/39)
+Phi-4  mean free rule vs calibration-free policy    +0.0011 [-0.0007, +0.0039]  (settings clearly below/above: 0/9)
+Phi-4  mean free rule vs keep                       -0.0186 [-0.0301, -0.0086]  (settings clearly below/above: 138/0)
+Phi-4  nested   selective vs unconditional query   [-0.0283, +0.0174]  (500 draws: calibration and test resampled)
+Phi-4  nested   calibrated vs fixed responses      [-0.0001, +0.0028]  (500 draws: calibration and test resampled)
+Phi-4  nested   calibrated vs reply-type query     [-0.0155, +0.0305]  (500 draws: calibration and test resampled)
+Phi-4  nested   reply-type selectivity alone       [-0.0153, -0.0107]  (500 draws: calibration and test resampled)
+Phi-4  nested   immediate hedge vs waiting         [-0.0001, +0.0000]  (500 draws: calibration and test resampled)
+Phi-4  nested   whole reply vs per key             [+0.0000, +0.0000]  (500 draws: calibration and test resampled)
+Phi-4  nested   rule vs calibration-free policy    [-0.0155, +0.0307]  (500 draws: calibration and test resampled)
+Phi-4  nested   rule vs keep                       [-0.0725, +0.0007]  (500 draws: calibration and test resampled)
+Qwen   primary  selective vs unconditional query   -0.0115 [-0.0200, -0.0007]
+Qwen   primary  calibrated vs fixed responses      -0.0003 [-0.0006, -0.0000]
+Qwen   primary  calibrated vs reply-type query     -0.0068 [-0.0154, +0.0045]
+Qwen   primary  reply-type selectivity alone       -0.0047 [-0.0067, -0.0028]
+Qwen   primary  immediate hedge vs waiting         +0.0000 [+0.0000, +0.0000]
+Qwen   primary  whole reply vs per key             +0.0000 [+0.0000, +0.0000]
+Qwen   primary  rule vs calibration-free policy    -0.0071 [-0.0157, +0.0043]
+Qwen   primary  rule vs keep                       -0.1053 [-0.1587, -0.0591]
+Qwen   mean paid selective vs unconditional query   -0.0291 [-0.0330, -0.0249]  (settings clearly below/above: 144/0)
+Qwen   mean paid calibrated vs fixed responses      -0.0013 [-0.0021, -0.0005]  (settings clearly below/above: 130/0)
+Qwen   mean paid calibrated vs reply-type query     -0.0218 [-0.0261, -0.0171]  (settings clearly below/above: 135/0)
+Qwen   mean paid reply-type selectivity alone       -0.0073 [-0.0104, -0.0044]  (settings clearly below/above: 144/0)
+Qwen   mean paid immediate hedge vs waiting         +0.0000 [-0.0000, +0.0000]  (settings clearly below/above: 0/1)
+Qwen   mean paid whole reply vs per key             -0.0000 [-0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Qwen   mean paid rule vs calibration-free policy    -0.0231 [-0.0274, -0.0184]  (settings clearly below/above: 136/0)
+Qwen   mean paid rule vs keep                       -0.0268 [-0.0423, -0.0131]  (settings clearly below/above: 90/8)
+Qwen   mean free selective vs unconditional query   -0.0000 [-0.0000, +0.0000]  (settings clearly below/above: 12/0)
+Qwen   mean free calibrated vs fixed responses      -0.0013 [-0.0021, -0.0005]  (settings clearly below/above: 130/0)
+Qwen   mean free calibrated vs reply-type query     -0.0000 [-0.0000, +0.0000]  (settings clearly below/above: 12/0)
+Qwen   mean free reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Qwen   mean free immediate hedge vs waiting         -0.0007 [-0.0011, -0.0004]  (settings clearly below/above: 114/0)
+Qwen   mean free whole reply vs per key             -0.0000 [-0.0000, +0.0000]  (settings clearly below/above: 0/27)
+Qwen   mean free rule vs calibration-free policy    -0.0013 [-0.0021, -0.0006]  (settings clearly below/above: 130/0)
+Qwen   mean free rule vs keep                       -0.0477 [-0.0652, -0.0319]  (settings clearly below/above: 144/0)
+Qwen   nested   selective vs unconditional query   [-0.0195, +0.0048]  (500 draws: calibration and test resampled)
+Qwen   nested   calibrated vs fixed responses      [-0.0006, +0.0183]  (500 draws: calibration and test resampled)
+Qwen   nested   calibrated vs reply-type query     [-0.0147, +0.0101]  (500 draws: calibration and test resampled)
+Qwen   nested   reply-type selectivity alone       [-0.0067, -0.0030]  (500 draws: calibration and test resampled)
+Qwen   nested   immediate hedge vs waiting         [+0.0000, +0.0000]  (500 draws: calibration and test resampled)
+Qwen   nested   whole reply vs per key             [-0.0002, +0.0000]  (500 draws: calibration and test resampled)
+Qwen   nested   rule vs calibration-free policy    [-0.0146, +0.0141]  (500 draws: calibration and test resampled)
+Qwen   nested   rule vs keep                       [-0.1459, -0.0538]  (500 draws: calibration and test resampled)
+Laya   primary  selective vs unconditional query   +0.0000 [+0.0000, +0.0000]
+Laya   primary  calibrated vs fixed responses      +0.0067 [+0.0032, +0.0104]
+Laya   primary  calibrated vs reply-type query     +0.0000 [+0.0000, +0.0000]
+Laya   primary  reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]
+Laya   primary  immediate hedge vs waiting         +0.0000 [+0.0000, +0.0000]
+Laya   primary  whole reply vs per key             +0.0071 [+0.0019, +0.0128]
+Laya   primary  rule vs calibration-free policy    +0.0067 [+0.0032, +0.0104]
+Laya   primary  rule vs keep                       -0.3509 [-0.3875, -0.3140]
+Laya   mean paid selective vs unconditional query   -0.0102 [-0.0119, -0.0085]  (settings clearly below/above: 65/4)
+Laya   mean paid calibrated vs fixed responses      +0.0037 [+0.0016, +0.0059]  (settings clearly below/above: 0/63)
+Laya   mean paid calibrated vs reply-type query     -0.0102 [-0.0119, -0.0085]  (settings clearly below/above: 65/4)
+Laya   mean paid reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Laya   mean paid immediate hedge vs waiting         -0.0000 [-0.0001, +0.0001]  (settings clearly below/above: 4/6)
+Laya   mean paid whole reply vs per key             +0.0006 [-0.0000, +0.0013]  (settings clearly below/above: 12/24)
+Laya   mean paid rule vs calibration-free policy    -0.0065 [-0.0095, -0.0034]  (settings clearly below/above: 58/54)
+Laya   mean paid rule vs keep                       -0.0665 [-0.0756, -0.0573]  (settings clearly below/above: 66/15)
+Laya   mean free selective vs unconditional query   +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Laya   mean free calibrated vs fixed responses      +0.0037 [+0.0016, +0.0059]  (settings clearly below/above: 0/63)
+Laya   mean free calibrated vs reply-type query     +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Laya   mean free reply-type selectivity alone       +0.0000 [+0.0000, +0.0000]  (settings clearly below/above: 0/0)
+Laya   mean free immediate hedge vs waiting         +0.0000 [-0.0001, +0.0001]  (settings clearly below/above: 4/6)
+Laya   mean free whole reply vs per key             +0.0006 [-0.0001, +0.0013]  (settings clearly below/above: 12/24)
+Laya   mean free rule vs calibration-free policy    +0.0037 [+0.0016, +0.0059]  (settings clearly below/above: 0/63)
+Laya   mean free rule vs keep                       -0.1063 [-0.1168, -0.0959]  (settings clearly below/above: 144/0)
+Laya   nested   selective vs unconditional query   [+0.0000, +0.0232]  (500 draws: calibration and test resampled)
+Laya   nested   calibrated vs fixed responses      [+0.0000, +0.0212]  (500 draws: calibration and test resampled)
+Laya   nested   calibrated vs reply-type query     [+0.0000, +0.0232]  (500 draws: calibration and test resampled)
+Laya   nested   reply-type selectivity alone       [+0.0000, +0.0000]  (500 draws: calibration and test resampled)
+Laya   nested   immediate hedge vs waiting         [+0.0000, +0.0000]  (500 draws: calibration and test resampled)
+Laya   nested   whole reply vs per key             [-0.0111, +0.0118]  (500 draws: calibration and test resampled)
+Laya   nested   rule vs calibration-free policy    [+0.0000, +0.0289]  (500 draws: calibration and test resampled)
+Laya   nested   rule vs keep                       [-0.3891, -0.3097]  (500 draws: calibration and test resampled)

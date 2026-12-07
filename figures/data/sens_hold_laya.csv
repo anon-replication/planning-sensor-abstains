@@ -1,0 +1,11 @@
+# ICAPS-27 study, contract B, test notices: rule minus always-hold, several epochs, linear cost,
+# c=0.002, kappa=0.05, lambda=5, domain hedge, test share; s and rho varied. Paired 95% bootstrap
+# interval (2,000 resamples of test notices, repeats together, rule at calibration estimates).
+# Source: replication-package/results/e2/analysis.json, readers.laya.epochs.settings; reshaped by extract_sensitivity.py (values copied as text).
+staleness,arrival,diff,lo,hi
+Stale 0,Arrival 0.2,0.02185,0.00985,0.03501
+Stale 0,Arrival 0.5,0.0067,0.00324,0.0104
+Stale 0.2,Arrival 0.2,0.02185,0.00985,0.03501
+Stale 0.2,Arrival 0.5,0.0067,0.00324,0.0104
+Stale 0.5,Arrival 0.2,0.02592,0.01257,0.04103
+Stale 0.5,Arrival 0.5,0.01211,0.00579,0.01922

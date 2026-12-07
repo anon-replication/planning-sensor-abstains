@@ -1,0 +1,24 @@
+{
+ "at": "2026-11-27T04:05:48+00:00",
+ "sdk": "1.15.0",
+ "models": {
+  "claude-haiku-5-5": {
+   "id": "claude-haiku-5-5",
+   "sampled": 32,
+   "max_input_tokens": 1689,
+   "mean_input_tokens": 1606.0
+  },
+  "claude-sonnet-5-5": {
+   "id": "claude-sonnet-5-5",
+   "sampled": 32,
+   "max_input_tokens": 1689,
+   "mean_input_tokens": 1606.0
+  },
+  "claude-opus-5-5": {
+   "id": "claude-opus-5-5",
+   "sampled": 32,
+   "max_input_tokens": 1690,
+   "mean_input_tokens": 1607.0
+  }
+ }
+}

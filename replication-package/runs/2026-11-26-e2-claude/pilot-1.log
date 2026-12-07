@@ -1,0 +1,7 @@
+claude-haiku-5-5: available; input tokens on 32 sample requests mean 1603.3, max 1682
+claude-sonnet-5-5: available; input tokens on 32 sample requests mean 1603.3, max 1682
+claude-opus-5-5: available; input tokens on 32 sample requests mean 1604.3, max 1683
+claude-haiku-5-5: canary end_turn, reply kind delta, 1665 in / 205 out, $0.0003
+claude-sonnet-5-5: canary end_turn, reply kind delta, 1665 in / 175 out, $0.0051
+claude-opus-5-5: canary end_turn, reply kind delta, 1666 in / 165 out, $0.0100
+claude-haiku-5-5: batch msgbatch_018ssBL2E6thGFEZ8A646Zpu with 80 requests submitted (worst case $0.03)

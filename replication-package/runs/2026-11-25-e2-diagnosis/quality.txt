@@ -1,0 +1,43 @@
+('llama3.1:8b', 'A (stored)', 'change') {'delta': 5, 'weeks_ok': 4, 'weeks+value_ok': 2}
+('llama3.1:8b', 'A (stored)', 'no_change') {'delta': 1}
+('llama3.1:8b', 'A_schemaInPrompt', 'cancel') {'delta': 2}
+('llama3.1:8b', 'A_schemaInPrompt', 'change') {'delta': 14, 'weeks_ok': 6, 'weeks+value_ok': 3, 'rejected': 3}
+('llama3.1:8b', 'A_schemaInPrompt', 'no_change') {'delta': 3, 'rejected': 1}
+('llama3.1:8b', 'A_schemaInPrompt', 'vague') {'delta': 1}
+('llama3.1:8b', 'B_flag', 'change') {'delta': 1, 'weeks_ok': 1, 'weeks+value_ok': 0}
+('llama3.1:8b', 'B_kindsListed', 'cancel') {'delta': 2}
+('llama3.1:8b', 'B_kindsListed', 'change') {'delta': 14, 'weeks_ok': 8, 'weeks+value_ok': 5}
+('llama3.1:8b', 'B_kindsListed', 'no_change') {'delta': 2, 'rejected': 1}
+('llama3.1:8b', 'B_kindsListed', 'vague') {'delta': 1}
+('llama3.1:8b', 'B_noRule', 'change') {'delta': 4, 'weeks_ok': 3, 'weeks+value_ok': 1}
+('llama3.1:8b', 'B_noRule', 'no_change') {'delta': 1}
+('llama3.1:8b', 'B_schemaInPrompt', 'cancel') {'delta': 2, 'rejected': 1}
+('llama3.1:8b', 'B_schemaInPrompt', 'change') {'delta': 14, 'weeks_ok': 9, 'weeks+value_ok': 5, 'rejected': 1}
+('llama3.1:8b', 'B_schemaInPrompt', 'no_change') {'delta': 2}
+('llama3.1:8b', 'B_schemaInPrompt', 'vague') {'delta': 1}
+('phi4', 'A (stored)', 'cancel') {'delta': 1}
+('phi4', 'A (stored)', 'change') {'delta': 9, 'weeks_ok': 8, 'weeks+value_ok': 6}
+('phi4', 'A (stored)', 'no_change') {'delta': 1}
+('phi4', 'B_kindsListed', 'cancel') {'delta': 2}
+('phi4', 'B_kindsListed', 'change') {'delta': 14, 'weeks_ok': 12, 'weeks+value_ok': 9}
+('phi4', 'B_kindsListed', 'no_change') {'delta': 1}
+('phi4', 'B_noRule', 'cancel') {'delta': 1}
+('phi4', 'B_noRule', 'change') {'delta': 9, 'weeks_ok': 8, 'weeks+value_ok': 6}
+('phi4', 'B_noRule', 'no_change') {'delta': 1}
+('phi4', 'B_reasonFirst', 'cancel') {'delta': 1}
+('phi4', 'B_reasonFirst', 'change') {'delta': 7, 'weeks_ok': 5, 'weeks+value_ok': 4}
+('phi4', 'B_reasonFirst', 'no_change') {'delta': 1}
+('qwen2.5:7b-instruct', 'A_schemaInPrompt', 'cancel') {'delta': 2}
+('qwen2.5:7b-instruct', 'A_schemaInPrompt', 'change') {'delta': 14, 'weeks_ok': 4, 'weeks+value_ok': 2}
+('qwen2.5:7b-instruct', 'A_schemaInPrompt', 'no_change') {'delta': 3}
+('qwen2.5:7b-instruct', 'A_schemaInPrompt', 'vague') {'delta': 1}
+('qwen2.5:7b-instruct', 'B_kindsListed', 'cancel') {'delta': 2}
+('qwen2.5:7b-instruct', 'B_kindsListed', 'change') {'delta': 14, 'weeks_ok': 3, 'weeks+value_ok': 3, 'rejected': 2}
+('qwen2.5:7b-instruct', 'B_kindsListed', 'no_change') {'delta': 1}
+('qwen2.5:7b-instruct', 'B_reasonFirst', 'cancel') {'delta': 1}
+('qwen2.5:7b-instruct', 'B_reasonFirst', 'change') {'delta': 12, 'weeks_ok': 5, 'weeks+value_ok': 2}
+('qwen2.5:7b-instruct', 'B_reasonFirst', 'no_change') {'delta': 1}
+('qwen2.5:7b-instruct', 'B_schemaInPrompt', 'cancel') {'delta': 2}
+('qwen2.5:7b-instruct', 'B_schemaInPrompt', 'change') {'delta': 14, 'weeks_ok': 6, 'weeks+value_ok': 5, 'rejected': 1}
+('qwen2.5:7b-instruct', 'B_schemaInPrompt', 'no_change') {'delta': 2}
+('qwen2.5:7b-instruct', 'B_schemaInPrompt', 'vague') {'delta': 2}

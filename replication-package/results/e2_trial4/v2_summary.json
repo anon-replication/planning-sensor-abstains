@@ -1,0 +1,2772 @@
+{
+ "checks": {
+  "laya/-/primary": {
+   "reply_types": {
+    "high": 36,
+    "none": 2
+   },
+   "rows": 38
+  },
+  "laya/-/vague_variant": {
+   "reply_types": {
+    "high": 36,
+    "none": 2
+   },
+   "rows": 38
+  },
+  "llama3.1:8b/A/primary": {
+   "errors": 2,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 7,
+    "reading": 31
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "llama3.1:8b/A/vague_variant": {
+   "errors": 2,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 7,
+    "reading": 31
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "llama3.1:8b/B/primary": {
+   "errors": 1,
+   "no_change_on_quiet": 6,
+   "reply_types": {
+    "no_change": 6,
+    "none": 10,
+    "reading": 22
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "llama3.1:8b/B/vague_variant": {
+   "errors": 1,
+   "no_change_on_quiet": 6,
+   "reply_types": {
+    "no_change": 6,
+    "none": 10,
+    "reading": 22
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "phi4/A/primary": {
+   "errors": 0,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 8,
+    "reading": 30
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "phi4/A/vague_variant": {
+   "errors": 0,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 8,
+    "reading": 30
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "phi4/B/primary": {
+   "errors": 0,
+   "no_change_on_quiet": 7,
+   "reply_types": {
+    "no_change": 7,
+    "none": 3,
+    "reading": 28
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "phi4/B/vague_variant": {
+   "errors": 0,
+   "no_change_on_quiet": 6,
+   "reply_types": {
+    "no_change": 7,
+    "none": 3,
+    "reading": 28
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "qwen2.5:7b-instruct/A/primary": {
+   "errors": 5,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 7,
+    "reading": 31
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "qwen2.5:7b-instruct/A/vague_variant": {
+   "errors": 5,
+   "no_change_on_quiet": 0,
+   "reply_types": {
+    "none": 7,
+    "reading": 31
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "qwen2.5:7b-instruct/B/primary": {
+   "errors": 3,
+   "no_change_on_quiet": 3,
+   "reply_types": {
+    "no_change": 3,
+    "none": 6,
+    "reading": 29
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  },
+  "qwen2.5:7b-instruct/B/vague_variant": {
+   "errors": 3,
+   "no_change_on_quiet": 3,
+   "reply_types": {
+    "no_change": 3,
+    "none": 6,
+    "reading": 29
+   },
+   "rows": 38,
+   "snapshot_mismatches": 0
+  }
+ },
+ "go_no_go": {
+  "a_no_change_on_quiet_under_B": {
+   "llama3.1:8b/B/primary": 6,
+   "phi4/B/primary": 7,
+   "qwen2.5:7b-instruct/B/primary": 3
+  },
+  "b_readers_where_rule_beats_both_somewhere": [
+   "llama3.1:8b/A/primary",
+   "phi4/A/primary",
+   "qwen2.5:7b-instruct/A/primary",
+   "llama3.1:8b/B/primary",
+   "phi4/B/primary",
+   "qwen2.5:7b-instruct/B/primary",
+   "laya/-/primary"
+  ],
+  "c_readers_with_both_regimes": {
+   "domain": [
+    "llama3.1:8b/A/primary",
+    "qwen2.5:7b-instruct/A/primary",
+    "qwen2.5:7b-instruct/B/primary",
+    "laya/-/primary"
+   ],
+   "floor": [
+    "llama3.1:8b/A/primary",
+    "phi4/A/primary",
+    "qwen2.5:7b-instruct/A/primary",
+    "llama3.1:8b/B/primary",
+    "phi4/B/primary",
+    "qwen2.5:7b-instruct/B/primary",
+    "laya/-/primary"
+   ]
+  }
+ },
+ "pseudo_split": "first notice per category calibrates",
+ "readers": {
+  "laya/-/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "high/in": {
+      "pi": 0.2059,
+      "present": true
+     },
+     "high/out": {
+      "pi": 0.1538,
+      "present": true
+     },
+     "low/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "low/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "middle/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "middle/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": false
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.2207,
+     "confirm_wait": 0.27715,
+     "dp": 0.27761,
+     "hedge_now": 0.76769,
+     "keep": 0.66554,
+     "oracle": 0.00764,
+     "rule": 0.27761
+    },
+    "own_week_estimates": 13,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.01252,
+       0.18313
+      ],
+      "diff": 0.05691,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.0652,
+       0.1181
+      ],
+      "diff": 0.00046,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.68779,
+       -0.306
+      ],
+      "diff": -0.49008,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.56205,
+       -0.23415
+      ],
+      "diff": -0.38793,
+      "rule_lower": true
+     }
+    },
+    "rule_query_share": 0.8947
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 2,
+     "rule_beats_always_hold": 26,
+     "settings": 144,
+     "some_keys_hedged_now": 2,
+     "some_keys_waiting": 118
+    },
+    "floor": {
+     "both_in_one_setting": 18,
+     "rule_beats_always_hold": 26,
+     "settings": 144,
+     "some_keys_hedged_now": 20,
+     "some_keys_waiting": 118
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 1.2082,
+     "policy": {
+      "high": "confirm",
+      "low": "keep",
+      "middle": "keep",
+      "none": "hedge"
+     }
+    },
+    "mean_loss": {
+     "confirm_all": 1.2427,
+     "hedge_all": 2.164,
+     "hedge_high": 2.164,
+     "keep_all": 2.3769,
+     "rule": 1.2427
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "high": 0.8947,
+     "low": 0.0,
+     "middle": 0.0,
+     "none": 0.1053
+    },
+    "rule": {
+     "choice": {
+      "high": "confirm",
+      "low": "confirm",
+      "middle": "confirm",
+      "none": "confirm"
+     },
+     "pi": {
+      "high": 0.7059,
+      "low": 0.5361,
+      "middle": 0.5361,
+      "none": 0.5361
+     },
+     "pooled": [
+      "low/change",
+      "low/quiet",
+      "middle/change",
+      "middle/quiet",
+      "none/change",
+      "none/quiet"
+     ]
+    },
+    "rule_minus": {
+     "confirm_all": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_all": {
+      "ci": [
+       -1.4066,
+       -0.4283
+      ],
+      "diff": -0.9213,
+      "rule_lower": true
+     },
+     "hedge_high": {
+      "ci": [
+       -1.4066,
+       -0.4283
+      ],
+      "diff": -0.9213,
+      "rule_lower": true
+     },
+     "keep_all": {
+      "ci": [
+       -1.1342,
+       -1.1342
+      ],
+      "diff": -1.1342,
+      "rule_lower": true
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 22
+  },
+  "laya/-/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "high/in": {
+      "pi": 0.2059,
+      "present": true
+     },
+     "high/out": {
+      "pi": 0.1667,
+      "present": true
+     },
+     "low/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "low/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "middle/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "middle/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": false
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.2217,
+     "confirm_wait": 0.27815,
+     "dp": 0.2786,
+     "hedge_now": 0.76852,
+     "keep": 0.66637,
+     "oracle": 0.00848,
+     "rule": 0.2786
+    },
+    "own_week_estimates": 13,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.01252,
+       0.18313
+      ],
+      "diff": 0.05691,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.0652,
+       0.1181
+      ],
+      "diff": 0.00046,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.68754,
+       -0.30583
+      ],
+      "diff": -0.48992,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.56189,
+       -0.23391
+      ],
+      "diff": -0.38777,
+      "rule_lower": true
+     }
+    },
+    "rule_query_share": 0.8947
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 2,
+     "rule_beats_always_hold": 27,
+     "settings": 144,
+     "some_keys_hedged_now": 2,
+     "some_keys_waiting": 119
+    },
+    "floor": {
+     "both_in_one_setting": 16,
+     "rule_beats_always_hold": 26,
+     "settings": 144,
+     "some_keys_hedged_now": 18,
+     "some_keys_waiting": 119
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 1.2091,
+     "policy": {
+      "high": "confirm",
+      "low": "keep",
+      "middle": "keep",
+      "none": "hedge"
+     }
+    },
+    "mean_loss": {
+     "confirm_all": 1.2437,
+     "hedge_all": 2.1649,
+     "hedge_high": 2.1649,
+     "keep_all": 2.3779,
+     "rule": 1.2437
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "high": 0.8947,
+     "low": 0.0,
+     "middle": 0.0,
+     "none": 0.1053
+    },
+    "rule": {
+     "choice": {
+      "high": "confirm",
+      "low": "confirm",
+      "middle": "confirm",
+      "none": "confirm"
+     },
+     "pi": {
+      "high": 0.7636,
+      "low": 0.5506,
+      "middle": 0.5506,
+      "none": 0.5506
+     },
+     "pooled": [
+      "low/change",
+      "low/quiet",
+      "middle/change",
+      "middle/quiet",
+      "none/change",
+      "none/quiet"
+     ]
+    },
+    "rule_minus": {
+     "confirm_all": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_all": {
+      "ci": [
+       -1.4065,
+       -0.4282
+      ],
+      "diff": -0.9212,
+      "rule_lower": true
+     },
+     "hedge_high": {
+      "ci": [
+       -1.4065,
+       -0.4282
+      ],
+      "diff": -0.9212,
+      "rule_lower": true
+     },
+     "keep_all": {
+      "ci": [
+       -1.1342,
+       -1.1342
+      ],
+      "diff": -1.1342,
+      "rule_lower": true
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 22
+  },
+  "llama3.1:8b/A/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.0714,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.2692,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.175,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0273,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.21255,
+     "confirm_wait": 0.22299,
+     "dp": 0.26967,
+     "hedge_now": 0.42679,
+     "keep": 0.33818,
+     "oracle": 0.06763,
+     "rule": 0.26967
+    },
+    "own_week_estimates": 15,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.0579,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.00789,
+       0.17923
+      ],
+      "diff": 0.05711,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02802,
+       0.16971
+      ],
+      "diff": 0.04668,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.3151,
+       0.02172
+      ],
+      "diff": -0.15713,
+      "rule_lower": false
+     },
+     "keep": {
+      "ci": [
+       -0.19779,
+       0.03539
+      ],
+      "diff": -0.06851,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.8947
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 94,
+     "rule_beats_always_hold": 44,
+     "settings": 144,
+     "some_keys_hedged_now": 94,
+     "some_keys_waiting": 124
+    },
+    "floor": {
+     "both_in_one_setting": 94,
+     "rule_beats_always_hold": 44,
+     "settings": 144,
+     "some_keys_hedged_now": 94,
+     "some_keys_waiting": 124
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.6004,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 1.0312,
+     "accept_hold": 1.1549,
+     "accept_keep": 1.1549,
+     "confirm_all": 0.6622,
+     "rule": 0.6806
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.1579,
+     "reading": 0.8421
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "hold_nothing",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.5285,
+      "none": 0.5285,
+      "reading": 0.7412
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.6604,
+       0.0427
+      ],
+      "diff": -0.3506,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.8518,
+       0.0415
+      ],
+      "diff": -0.4743,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.8518,
+       0.0415
+      ],
+      "diff": -0.4743,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.136,
+       0.15
+      ],
+      "diff": 0.0184,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 16
+  },
+  "llama3.1:8b/A/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.2143,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.2692,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.175,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0273,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.21355,
+     "confirm_wait": 0.22398,
+     "dp": 0.26761,
+     "hedge_now": 0.42679,
+     "keep": 0.33901,
+     "oracle": 0.06846,
+     "rule": 0.26761
+    },
+    "own_week_estimates": 15,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.0579,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.02087,
+       0.1783
+      ],
+      "diff": 0.05406,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02471,
+       0.16622
+      ],
+      "diff": 0.04363,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.31075,
+       0.02334
+      ],
+      "diff": -0.15918,
+      "rule_lower": false
+     },
+     "keep": {
+      "ci": [
+       -0.21628,
+       0.03957
+      ],
+      "diff": -0.0714,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.8947
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 93,
+     "rule_beats_always_hold": 37,
+     "settings": 144,
+     "some_keys_hedged_now": 93,
+     "some_keys_waiting": 133
+    },
+    "floor": {
+     "both_in_one_setting": 96,
+     "rule_beats_always_hold": 37,
+     "settings": 144,
+     "some_keys_hedged_now": 96,
+     "some_keys_waiting": 133
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.6013,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 1.0322,
+     "accept_hold": 1.1559,
+     "accept_keep": 1.1559,
+     "confirm_all": 0.6632,
+     "rule": 0.6816
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.1579,
+     "reading": 0.8421
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "hold_nothing",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.5401,
+      "none": 0.7326,
+      "reading": 0.75
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.6604,
+       0.0427
+      ],
+      "diff": -0.3506,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.8518,
+       0.0415
+      ],
+      "diff": -0.4743,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.8518,
+       0.0415
+      ],
+      "diff": -0.4743,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.136,
+       0.15
+      ],
+      "diff": 0.0184,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 16
+  },
+  "llama3.1:8b/B/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.3529,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0606,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.0714,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0435,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.14614,
+     "confirm_wait": 0.16578,
+     "dp": 0.2236,
+     "hedge_now": 0.35311,
+     "keep": 0.23776,
+     "oracle": 0.04049,
+     "rule": 0.2236
+    },
+    "own_week_estimates": 11,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.0241,
+       0.24002
+      ],
+      "diff": 0.07746,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.04677,
+       0.22127
+      ],
+      "diff": 0.05782,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.28846,
+       0.06238
+      ],
+      "diff": -0.12951,
+      "rule_lower": false
+     },
+     "keep": {
+      "ci": [
+       -0.07396,
+       0.02786
+      ],
+      "diff": -0.01416,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.5263
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 0,
+     "rule_beats_always_hold": 39,
+     "settings": 144,
+     "some_keys_hedged_now": 0,
+     "some_keys_waiting": 103
+    },
+    "floor": {
+     "both_in_one_setting": 7,
+     "rule_beats_always_hold": 39,
+     "settings": 144,
+     "some_keys_hedged_now": 7,
+     "some_keys_waiting": 103
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.4006,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.9796,
+     "accept_hold": 1.3607,
+     "accept_keep": 1.1012,
+     "confirm_all": 0.7487,
+     "rule": 0.8702
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.2105,
+     "none": 0.2632,
+     "reading": 0.5263
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "keep",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.1831,
+      "none": 0.6107,
+      "reading": 0.8248
+     },
+     "pooled": [
+      "no_change/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.707,
+       0.5411
+      ],
+      "diff": -0.1094,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -1.0174,
+       0.0316
+      ],
+      "diff": -0.4905,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.6277,
+       0.0359
+      ],
+      "diff": -0.231,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.3371,
+       0.6382
+      ],
+      "diff": 0.1216,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 12
+  },
+  "llama3.1:8b/B/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.4706,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0606,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.0714,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0435,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.14692,
+     "confirm_wait": 0.16655,
+     "dp": 0.15177,
+     "hedge_now": 0.35311,
+     "keep": 0.23855,
+     "oracle": 0.04133,
+     "rule": 0.15177
+    },
+    "own_week_estimates": 11,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.0895,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.01859,
+       0.04372
+      ],
+      "diff": 0.00485,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.04175,
+       0.02805
+      ],
+      "diff": -0.01478,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.29621,
+       -0.1014
+      ],
+      "diff": -0.20134,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.26081,
+       0.02946
+      ],
+      "diff": -0.08678,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.6842
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 107,
+     "rule_beats_always_hold": 56,
+     "settings": 144,
+     "some_keys_hedged_now": 107,
+     "some_keys_waiting": 107
+    },
+    "floor": {
+     "both_in_one_setting": 107,
+     "rule_beats_always_hold": 63,
+     "settings": 144,
+     "some_keys_hedged_now": 107,
+     "some_keys_waiting": 107
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=costly,env=optimistic,p=test",
+    "lambda=1,cost=costly,env=optimistic,p=0.3"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.4016,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.9806,
+     "accept_hold": 1.3616,
+     "accept_keep": 1.1021,
+     "confirm_all": 0.7496,
+     "rule": 0.4121
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.2105,
+     "none": 0.2632,
+     "reading": 0.5263
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "hedge",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.1902,
+      "none": 0.7789,
+      "reading": 0.8314
+     },
+     "pooled": [
+      "no_change/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.9506,
+       -0.1934
+      ],
+      "diff": -0.5685,
+      "rule_lower": true
+     },
+     "accept_hold": {
+      "ci": [
+       -1.5788,
+       -0.3387
+      ],
+      "diff": -0.9495,
+      "rule_lower": true
+     },
+     "accept_keep": {
+      "ci": [
+       -1.3871,
+       -0.1313
+      ],
+      "diff": -0.69,
+      "rule_lower": true
+     },
+     "confirm_all": {
+      "ci": [
+       -0.6655,
+       -0.0777
+      ],
+      "diff": -0.3375,
+      "rule_lower": true
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 18
+  },
+  "phi4/A/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.303,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.09186,
+     "confirm_wait": 0.11403,
+     "dp": 0.07344,
+     "hedge_now": 0.30526,
+     "keep": 0.10311,
+     "oracle": 0.02033,
+     "rule": 0.07344
+    },
+    "own_week_estimates": 13,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.02632,
+       -0.01053
+      ],
+      "diff": -0.01842,
+      "rule_lower": true
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.0481,
+       -0.0323
+      ],
+      "diff": -0.0406,
+      "rule_lower": true
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.27546,
+       -0.18721
+      ],
+      "diff": -0.23183,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.15555,
+       0.03802
+      ],
+      "diff": -0.02967,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.6316
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 0,
+     "rule_beats_always_hold": 61,
+     "settings": 144,
+     "some_keys_hedged_now": 0,
+     "some_keys_waiting": 110
+    },
+    "floor": {
+     "both_in_one_setting": 8,
+     "rule_beats_always_hold": 63,
+     "settings": 144,
+     "some_keys_hedged_now": 8,
+     "some_keys_waiting": 110
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.1747,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.2991,
+     "accept_hold": 0.2886,
+     "accept_keep": 0.2886,
+     "confirm_all": 0.2053,
+     "rule": 0.1948
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.2105,
+     "reading": 0.7895
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "keep",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.5285,
+      "none": 0.1107,
+      "reading": 0.8582
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet",
+      "none/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.3725,
+       0.0362
+      ],
+      "diff": -0.1043,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.3594,
+       0.0418
+      ],
+      "diff": -0.0937,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.3594,
+       0.0418
+      ],
+      "diff": -0.0937,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.0158,
+       -0.0053
+      ],
+      "diff": -0.0105,
+      "rule_lower": true
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 12
+  },
+  "phi4/A/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.0909,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.303,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.09286,
+     "confirm_wait": 0.11502,
+     "dp": 0.0797,
+     "hedge_now": 0.30526,
+     "keep": 0.10395,
+     "oracle": 0.02116,
+     "rule": 0.0797
+    },
+    "own_week_estimates": 13,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.02105,
+       -0.00526
+      ],
+      "diff": -0.01316,
+      "rule_lower": true
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.04283,
+       -0.02704
+      ],
+      "diff": -0.03533,
+      "rule_lower": true
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.26968,
+       -0.1811
+      ],
+      "diff": -0.22557,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.15005,
+       0.04331
+      ],
+      "diff": -0.02425,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.7368
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 0,
+     "rule_beats_always_hold": 60,
+     "settings": 144,
+     "some_keys_hedged_now": 0,
+     "some_keys_waiting": 112
+    },
+    "floor": {
+     "both_in_one_setting": 8,
+     "rule_beats_always_hold": 61,
+     "settings": 144,
+     "some_keys_hedged_now": 8,
+     "some_keys_waiting": 112
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.1757,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.3001,
+     "accept_hold": 0.2895,
+     "accept_keep": 0.2895,
+     "confirm_all": 0.2063,
+     "rule": 0.3106
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.2105,
+     "reading": 0.7895
+    },
+    "rule": {
+     "choice": {
+      "no_change": "confirm",
+      "none": "hedge",
+      "reading": "confirm"
+     },
+     "pi": {
+      "no_change": 0.5401,
+      "none": 0.3348,
+      "reading": 0.8638
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.2535,
+       0.1438
+      ],
+      "diff": 0.0105,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.2433,
+       0.158
+      ],
+      "diff": 0.0211,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.2433,
+       0.158
+      ],
+      "diff": 0.0211,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       0.099,
+       0.1096
+      ],
+      "diff": 0.1043,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 11
+  },
+  "phi4/B/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "reading/in": {
+      "pi": 0.1935,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.10618,
+     "confirm_wait": 0.11663,
+     "dp": 0.13391,
+     "hedge_now": 0.30581,
+     "keep": 0.12816,
+     "oracle": 0.02026,
+     "rule": 0.13391
+    },
+    "own_week_estimates": 13,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.04864,
+       0.15565
+      ],
+      "diff": 0.02773,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.06832,
+       0.15375
+      ],
+      "diff": 0.01728,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.29446,
+       0.00307
+      ],
+      "diff": -0.1719,
+      "rule_lower": false
+     },
+     "keep": {
+      "ci": [
+       0.0,
+       0.01341
+      ],
+      "diff": 0.00575,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.1053
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 0,
+     "rule_beats_always_hold": 50,
+     "settings": 144,
+     "some_keys_hedged_now": 0,
+     "some_keys_waiting": 84
+    },
+    "floor": {
+     "both_in_one_setting": 12,
+     "rule_beats_always_hold": 57,
+     "settings": 144,
+     "some_keys_hedged_now": 36,
+     "some_keys_waiting": 84
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.1695,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.556,
+     "accept_hold": 0.5508,
+     "accept_keep": 0.5508,
+     "confirm_all": 0.3364,
+     "rule": 0.1695
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.1579,
+     "none": 0.1053,
+     "reading": 0.7368
+    },
+    "rule": {
+     "choice": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.1107,
+      "none": 0.272,
+      "reading": 0.9098
+     },
+     "pooled": [
+      "no_change/change",
+      "none/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -1.1681,
+       0.1612
+      ],
+      "diff": -0.3866,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -1.1629,
+       0.1664
+      ],
+      "diff": -0.3813,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -1.1629,
+       0.1664
+      ],
+      "diff": -0.3813,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.5537,
+       0.1176
+      ],
+      "diff": -0.167,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 9
+  },
+  "phi4/B/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.1429,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "reading/in": {
+      "pi": 0.1935,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.10718,
+     "confirm_wait": 0.11762,
+     "dp": 0.14264,
+     "hedge_now": 0.30581,
+     "keep": 0.12899,
+     "oracle": 0.02109,
+     "rule": 0.14264
+    },
+    "own_week_estimates": 13,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.0,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.04091,
+       0.1632
+      ],
+      "diff": 0.03546,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.06212,
+       0.16128
+      ],
+      "diff": 0.02502,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.28425,
+       0.0114
+      ],
+      "diff": -0.16317,
+      "rule_lower": false
+     },
+     "keep": {
+      "ci": [
+       0.00526,
+       0.02203
+      ],
+      "diff": 0.01364,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.2632
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 0,
+     "rule_beats_always_hold": 50,
+     "settings": 144,
+     "some_keys_hedged_now": 0,
+     "some_keys_waiting": 86
+    },
+    "floor": {
+     "both_in_one_setting": 12,
+     "rule_beats_always_hold": 62,
+     "settings": 144,
+     "some_keys_hedged_now": 36,
+     "some_keys_waiting": 84
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.1704,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.557,
+     "accept_hold": 0.5518,
+     "accept_keep": 0.5518,
+     "confirm_all": 0.3374,
+     "rule": 0.1862
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.1579,
+     "none": 0.1053,
+     "reading": 0.7368
+    },
+    "rule": {
+     "choice": {
+      "no_change": "hedge",
+      "none": "keep",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.3348,
+      "none": 0.2813,
+      "reading": 0.9136
+     },
+     "pooled": [
+      "none/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -1.1551,
+       0.1756
+      ],
+      "diff": -0.3708,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -1.1499,
+       0.1809
+      ],
+      "diff": -0.3655,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -1.1499,
+       0.1809
+      ],
+      "diff": -0.3655,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.5407,
+       0.1314
+      ],
+      "diff": -0.1512,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 9
+  },
+  "qwen2.5:7b-instruct/A/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.087,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.5,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0357,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.24712,
+     "confirm_wait": 0.26166,
+     "dp": 0.24317,
+     "hedge_now": 0.42632,
+     "keep": 0.42021,
+     "oracle": 0.12318,
+     "rule": 0.24317
+    },
+    "own_week_estimates": 14,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.2263,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.01781,
+       0.00958
+      ],
+      "diff": -0.00395,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02917,
+       -0.00722
+      ],
+      "diff": -0.0185,
+      "rule_lower": true
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.23164,
+       -0.14002
+      ],
+      "diff": -0.18315,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.50854,
+       0.05564
+      ],
+      "diff": -0.17704,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.6316
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 95,
+     "rule_beats_always_hold": 40,
+     "settings": 144,
+     "some_keys_hedged_now": 108,
+     "some_keys_waiting": 109
+    },
+    "floor": {
+     "both_in_one_setting": 104,
+     "rule_beats_always_hold": 41,
+     "settings": 144,
+     "some_keys_hedged_now": 144,
+     "some_keys_waiting": 104
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.3492,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.6654,
+     "accept_hold": 0.6575,
+     "accept_keep": 0.6575,
+     "confirm_all": 0.4413,
+     "rule": 0.4124
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.1579,
+     "reading": 0.8421
+    },
+    "rule": {
+     "choice": {
+      "no_change": "hedge",
+      "none": "hedge",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.5285,
+      "none": 0.3245,
+      "reading": 0.8001
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.9647,
+       0.2509
+      ],
+      "diff": -0.253,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.9582,
+       0.2617
+      ],
+      "diff": -0.2451,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.9582,
+       0.2617
+      ],
+      "diff": -0.2451,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.3477,
+       0.2152
+      ],
+      "diff": -0.0289,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 9
+  },
+  "qwen2.5:7b-instruct/A/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": false
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": false
+     },
+     "none/in": {
+      "pi": 0.1739,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.5,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0357,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.24811,
+     "confirm_wait": 0.26265,
+     "dp": 0.24942,
+     "hedge_now": 0.42632,
+     "keep": 0.42104,
+     "oracle": 0.12401,
+     "rule": 0.24942
+    },
+    "own_week_estimates": 14,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.2,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.01239,
+       0.01513
+      ],
+      "diff": 0.00131,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02478,
+       -0.00204
+      ],
+      "diff": -0.01323,
+      "rule_lower": true
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.22679,
+       -0.1324
+      ],
+      "diff": -0.1769,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.50189,
+       0.06194
+      ],
+      "diff": -0.17162,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.7368
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 96,
+     "rule_beats_always_hold": 50,
+     "settings": 144,
+     "some_keys_hedged_now": 105,
+     "some_keys_waiting": 113
+    },
+    "floor": {
+     "both_in_one_setting": 107,
+     "rule_beats_always_hold": 61,
+     "settings": 144,
+     "some_keys_hedged_now": 144,
+     "some_keys_waiting": 107
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.3492,
+     "policy": {
+      "no_change": "accept",
+      "none": "keep",
+      "reading": "hedge"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.6664,
+     "accept_hold": 0.6585,
+     "accept_keep": 0.6585,
+     "confirm_all": 0.4423,
+     "rule": 0.4124
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.0,
+     "none": 0.1579,
+     "reading": 0.8421
+    },
+    "rule": {
+     "choice": {
+      "no_change": "hedge",
+      "none": "hedge",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.5401,
+      "none": 0.5401,
+      "reading": 0.8075
+     },
+     "pooled": [
+      "no_change/change",
+      "no_change/quiet"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.9657,
+       0.2503
+      ],
+      "diff": -0.254,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.9592,
+       0.2603
+      ],
+      "diff": -0.2461,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.9592,
+       0.2603
+      ],
+      "diff": -0.2461,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.3487,
+       0.2138
+      ],
+      "diff": -0.0299,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 9
+  },
+  "qwen2.5:7b-instruct/B/primary": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.4286,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0741,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.12213,
+     "confirm_wait": 0.13349,
+     "dp": 0.15237,
+     "hedge_now": 0.36316,
+     "keep": 0.18638,
+     "oracle": 0.02423,
+     "rule": 0.15237
+    },
+    "own_week_estimates": 14,
+    "p": 0.6842,
+    "rule_keys_hedged_now": 0.2158,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.02833,
+       0.11523
+      ],
+      "diff": 0.03024,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02831,
+       0.09839
+      ],
+      "diff": 0.01888,
+      "rule_lower": false
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.32115,
+       -0.07658
+      ],
+      "diff": -0.21079,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.2057,
+       0.06141
+      ],
+      "diff": -0.03401,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.6316
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 116,
+     "rule_beats_always_hold": 50,
+     "settings": 144,
+     "some_keys_hedged_now": 116,
+     "some_keys_waiting": 126
+    },
+    "floor": {
+     "both_in_one_setting": 104,
+     "rule_beats_always_hold": 47,
+     "settings": 144,
+     "some_keys_hedged_now": 116,
+     "some_keys_waiting": 114
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.2613,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.4328,
+     "accept_hold": 0.5565,
+     "accept_keep": 0.5565,
+     "confirm_all": 0.3415,
+     "rule": 0.5471
+    },
+    "p": 0.6842,
+    "reply_type_share": {
+     "no_change": 0.1053,
+     "none": 0.1579,
+     "reading": 0.7368
+    },
+    "rule": {
+     "choice": {
+      "no_change": "hedge",
+      "none": "keep",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.272,
+      "none": 0.138,
+      "reading": 0.8582
+     },
+     "pooled": [
+      "no_change/change",
+      "none/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.4949,
+       0.5721
+      ],
+      "diff": 0.1143,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.5351,
+       0.3223
+      ],
+      "diff": -0.0093,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.5351,
+       0.3223
+      ],
+      "diff": -0.0093,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.1427,
+       0.5422
+      ],
+      "diff": 0.2057,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 11
+  },
+  "qwen2.5:7b-instruct/B/vague_variant": {
+   "epochs_primary": {
+    "estimates": {
+     "no_change/in": {
+      "pi": 0.0,
+      "present": true
+     },
+     "no_change/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "none/in": {
+      "pi": 0.1667,
+      "present": true
+     },
+     "none/out": {
+      "pi": 0.0,
+      "present": true
+     },
+     "reading/in": {
+      "pi": 0.4286,
+      "present": true
+     },
+     "reading/out": {
+      "pi": 0.0741,
+      "present": true
+     }
+    },
+    "mean_loss": {
+     "always_hold": 0.12312,
+     "confirm_wait": 0.13448,
+     "dp": 0.11973,
+     "hedge_now": 0.36316,
+     "keep": 0.18721,
+     "oracle": 0.02507,
+     "rule": 0.11973
+    },
+    "own_week_estimates": 14,
+    "p": 0.7368,
+    "rule_keys_hedged_now": 0.2158,
+    "rule_minus": {
+     "always_hold": {
+      "ci": [
+       -0.02669,
+       0.01456
+      ],
+      "diff": -0.00339,
+      "rule_lower": false
+     },
+     "confirm_wait": {
+      "ci": [
+       -0.02322,
+       -0.00689
+      ],
+      "diff": -0.01475,
+      "rule_lower": true
+     },
+     "dp": {
+      "ci": [
+       0.0,
+       0.0
+      ],
+      "diff": 0.0,
+      "rule_lower": false
+     },
+     "hedge_now": {
+      "ci": [
+       -0.32209,
+       -0.17583
+      ],
+      "diff": -0.24343,
+      "rule_lower": true
+     },
+     "keep": {
+      "ci": [
+       -0.23611,
+       0.06513
+      ],
+      "diff": -0.06748,
+      "rule_lower": false
+     }
+    },
+    "rule_query_share": 0.7895
+   },
+   "epochs_regimes": {
+    "domain": {
+     "both_in_one_setting": 113,
+     "rule_beats_always_hold": 57,
+     "settings": 144,
+     "some_keys_hedged_now": 113,
+     "some_keys_waiting": 126
+    },
+    "floor": {
+     "both_in_one_setting": 108,
+     "rule_beats_always_hold": 53,
+     "settings": 144,
+     "some_keys_hedged_now": 113,
+     "some_keys_waiting": 121
+    }
+   },
+   "one_step_beats_examples": [
+    "lambda=1,cost=free,env=optimistic,p=test",
+    "lambda=1,cost=free,env=optimistic,p=0.1",
+    "lambda=1,cost=free,env=optimistic,p=0.3",
+    "lambda=1,cost=free,env=pessimistic,p=test",
+    "lambda=1,cost=free,env=pessimistic,p=0.1"
+   ],
+   "one_step_primary": {
+    "best_in_hindsight": {
+     "mean_loss": 0.2623,
+     "policy": {
+      "no_change": "accept",
+      "none": "hedge",
+      "reading": "confirm"
+     }
+    },
+    "mean_loss": {
+     "accept_confirm": 0.4338,
+     "accept_hold": 0.5575,
+     "accept_keep": 0.5575,
+     "confirm_all": 0.3424,
+     "rule": 0.3486
+    },
+    "p": 0.7368,
+    "reply_type_share": {
+     "no_change": 0.1053,
+     "none": 0.1579,
+     "reading": 0.7368
+    },
+    "rule": {
+     "choice": {
+      "no_change": "hedge",
+      "none": "hedge",
+      "reading": "hedge"
+     },
+     "pi": {
+      "no_change": 0.2813,
+      "none": 0.4133,
+      "reading": 0.8638
+     },
+     "pooled": [
+      "no_change/change"
+     ]
+    },
+    "rule_minus": {
+     "accept_confirm": {
+      "ci": [
+       -0.6118,
+       0.3319
+      ],
+      "diff": -0.0852,
+      "rule_lower": false
+     },
+     "accept_hold": {
+      "ci": [
+       -0.7846,
+       0.3372
+      ],
+      "diff": -0.2089,
+      "rule_lower": false
+     },
+     "accept_keep": {
+      "ci": [
+       -0.7846,
+       0.3372
+      ],
+      "diff": -0.2089,
+      "rule_lower": false
+     },
+     "confirm_all": {
+      "ci": [
+       -0.3076,
+       0.2893
+      ],
+      "diff": 0.0062,
+      "rule_lower": false
+     }
+    }
+   },
+   "one_step_settings": 24,
+   "one_step_settings_rule_beats_both": 10
+  }
+ },
+ "token": "e2-trial-2026-11-25-d"
+}

@@ -1,0 +1,4 @@
+rule vs calibration-free policy: reader 13%, kappa 32%, lam 10%, p 4%, s 1%, rho 0%, c 0%, hedge 0%, reader x kappa 49%, reader x kappa x lam x p 80%
+selective vs unconditional query: reader 9%, kappa 59%, lam 2%, p 3%, s 1%, rho 0%, c 0%, hedge 0%, reader x kappa 78%, reader x kappa x lam x p 93%
+calibrated vs fixed responses: reader 19%, kappa 0%, lam 9%, p 3%, s 1%, rho 1%, c 0%, hedge 0%, reader x kappa 19%, reader x kappa x lam x p 55%
+rule vs keep: reader 14%, kappa 3%, lam 19%, p 14%, s 4%, rho 2%, c 0%, hedge 0%, reader x kappa 17%, reader x kappa x lam x p 81%

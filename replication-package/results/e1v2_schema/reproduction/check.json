@@ -1,0 +1,83 @@
+{
+ "verdict": "PASS",
+ "rule": "identical >= compared - 1 and every mismatch keeps its kind",
+ "identical": 14,
+ "compared": 15,
+ "rows": [
+  {
+   "key": "llama3.1:8b|absolute-001|1|absolute-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "llama3.1:8b|atleast_pct-001|1|atleast_pct-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "llama3.1:8b|correction-001|1|correction-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "llama3.1:8b|exact_pct-003|1|exact_pct-003-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "llama3.1:8b|hedged_pct-000|1|hedged_pct-000-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "phi4:latest|absolute-001|1|absolute-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "phi4:latest|atleast_pct-001|1|atleast_pct-001-m0",
+   "identical": false,
+   "same_kind": true
+  },
+  {
+   "key": "phi4:latest|correction-001|1|correction-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "phi4:latest|exact_pct-003|1|exact_pct-003-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "phi4:latest|hedged_pct-000|1|hedged_pct-000-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "qwen2.5:7b-instruct|absolute-001|1|absolute-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "qwen2.5:7b-instruct|atleast_pct-001|1|atleast_pct-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "qwen2.5:7b-instruct|correction-001|1|correction-001-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "qwen2.5:7b-instruct|exact_pct-003|1|exact_pct-003-m0",
+   "identical": true,
+   "same_kind": true
+  },
+  {
+   "key": "qwen2.5:7b-instruct|hedged_pct-000|1|hedged_pct-000-m0",
+   "identical": true,
+   "same_kind": true
+  }
+ ]
+}

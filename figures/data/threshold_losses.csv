@@ -1,0 +1,26 @@
+# Exploratory export (after the freeze): estimated expected loss of each response after a missing
+# reading, on change (A) and quiet (B) calibration notices, setting lambda=5,cost=costly,env=optimistic; pi_test is the rule's
+# posterior after a missing reading at the test share; choice is the rule's stored response.
+# Made by threshold_losses.py with the study's e2_decisions.fit; stored replies, no model calls.
+reader,response,A,B,pi_test,choice
+Llama 3.1 8B,keep,2.8783,0.0000,0.6923,confirm
+Llama 3.1 8B,hold_nothing,1.0000,1.0000,0.6923,confirm
+Llama 3.1 8B,hold_standing,3.5843,0.0000,0.6923,confirm
+Llama 3.1 8B,hedge,0.9195,0.2333,0.6923,confirm
+Llama 3.1 8B,confirm,0.4084,0.0500,0.6923,confirm
+Llama 3.1 8B,recheck,0.7369,0.0200,0.6923,confirm
+Phi-4 14B,keep,3.4731,0.0000,0.0217,recheck
+Phi-4 14B,hold_nothing,1.0000,1.0000,0.0217,recheck
+Phi-4 14B,hold_standing,3.4731,0.0000,0.0217,recheck
+Phi-4 14B,hedge,0.8876,0.8364,0.0217,recheck
+Phi-4 14B,confirm,0.3973,0.0500,0.0217,recheck
+Phi-4 14B,recheck,0.7146,0.0200,0.0217,recheck
+Qwen2.5 7B,keep,4.2983,0.0000,0.1977,confirm
+Qwen2.5 7B,hold_nothing,1.0000,1.0000,0.1977,confirm
+Qwen2.5 7B,hold_standing,5.0000,0.0000,0.1977,confirm
+Qwen2.5 7B,hedge,0.1917,0.3400,0.1977,confirm
+Qwen2.5 7B,confirm,0.5500,0.0500,0.1977,confirm
+Qwen2.5 7B,recheck,1.0200,0.0200,0.1977,confirm
+Laya,keep,5.0000,0.0000,0.8130,confirm
+Laya,hedge,1.0000,0.1600,0.8130,confirm
+Laya,confirm,0.5500,0.0500,0.8130,confirm

@@ -1,0 +1,382 @@
+2026-11-25T12:51:35Z start; power: Now drawing from 'AC Power'; swap in use 11185.56 MB
+2026-11-25T12:51:37Z Ollama up: {"version":"0.40.3"}
+llama3.1:8b contract A: 1/20 cases
+llama3.1:8b contract A: 2/20 cases
+llama3.1:8b contract A: 3/20 cases
+llama3.1:8b contract A: 4/20 cases
+llama3.1:8b contract A: 5/20 cases
+llama3.1:8b contract A: 6/20 cases
+llama3.1:8b contract A: 7/20 cases
+llama3.1:8b contract A: 8/20 cases
+llama3.1:8b contract A: 9/20 cases
+llama3.1:8b contract A: 10/20 cases
+llama3.1:8b contract A: 11/20 cases
+llama3.1:8b contract A: 12/20 cases
+llama3.1:8b contract A: 13/20 cases
+llama3.1:8b contract A: 14/20 cases
+llama3.1:8b contract A: 15/20 cases
+llama3.1:8b contract A: 16/20 cases
+llama3.1:8b contract A: 17/20 cases
+llama3.1:8b contract A: 18/20 cases
+llama3.1:8b contract A: 19/20 cases
+llama3.1:8b contract A: 20/20 cases
+llama3.1:8b contract A: 22 new replies
+llama3.1:8b contract B: 1/20 cases
+llama3.1:8b contract B: 2/20 cases
+llama3.1:8b contract B: 3/20 cases
+llama3.1:8b contract B: 4/20 cases
+llama3.1:8b contract B: 5/20 cases
+llama3.1:8b contract B: 6/20 cases
+llama3.1:8b contract B: 7/20 cases
+llama3.1:8b contract B: 8/20 cases
+llama3.1:8b contract B: 9/20 cases
+llama3.1:8b contract B: 10/20 cases
+llama3.1:8b contract B: 11/20 cases
+llama3.1:8b contract B: 12/20 cases
+llama3.1:8b contract B: 13/20 cases
+llama3.1:8b contract B: 14/20 cases
+llama3.1:8b contract B: 15/20 cases
+llama3.1:8b contract B: 16/20 cases
+llama3.1:8b contract B: 17/20 cases
+llama3.1:8b contract B: 18/20 cases
+2026-11-25T12:53:07Z resume test: phase 1 stopped on purpose
+2026-11-25T12:53:07Z after phase 1: 41 replies stored
+llama3.1:8b contract A: 1/20 cases
+llama3.1:8b contract A: 2/20 cases
+llama3.1:8b contract A: 3/20 cases
+llama3.1:8b contract A: 4/20 cases
+llama3.1:8b contract A: 5/20 cases
+llama3.1:8b contract A: 6/20 cases
+llama3.1:8b contract A: 7/20 cases
+llama3.1:8b contract A: 8/20 cases
+llama3.1:8b contract A: 9/20 cases
+llama3.1:8b contract A: 10/20 cases
+llama3.1:8b contract A: 11/20 cases
+llama3.1:8b contract A: 12/20 cases
+llama3.1:8b contract A: 13/20 cases
+llama3.1:8b contract A: 14/20 cases
+llama3.1:8b contract A: 15/20 cases
+llama3.1:8b contract A: 16/20 cases
+llama3.1:8b contract A: 17/20 cases
+llama3.1:8b contract A: 18/20 cases
+llama3.1:8b contract A: 19/20 cases
+llama3.1:8b contract A: 20/20 cases
+llama3.1:8b contract A: 0 new replies
+llama3.1:8b contract B: 1/20 cases
+llama3.1:8b contract B: 2/20 cases
+llama3.1:8b contract B: 3/20 cases
+llama3.1:8b contract B: 4/20 cases
+llama3.1:8b contract B: 5/20 cases
+llama3.1:8b contract B: 6/20 cases
+llama3.1:8b contract B: 7/20 cases
+llama3.1:8b contract B: 8/20 cases
+llama3.1:8b contract B: 9/20 cases
+llama3.1:8b contract B: 10/20 cases
+llama3.1:8b contract B: 11/20 cases
+llama3.1:8b contract B: 12/20 cases
+llama3.1:8b contract B: 13/20 cases
+llama3.1:8b contract B: 14/20 cases
+llama3.1:8b contract B: 15/20 cases
+llama3.1:8b contract B: 16/20 cases
+llama3.1:8b contract B: 17/20 cases
+llama3.1:8b contract B: 18/20 cases
+llama3.1:8b contract B: 19/20 cases
+llama3.1:8b contract B: 20/20 cases
+llama3.1:8b contract B: 3 new replies
+phi4 contract A: 1/20 cases
+phi4 contract A: 2/20 cases
+phi4 contract A: 3/20 cases
+phi4 contract A: 4/20 cases
+phi4 contract A: 5/20 cases
+phi4 contract A: 6/20 cases
+phi4 contract A: 7/20 cases
+phi4 contract A: 8/20 cases
+phi4 contract A: 9/20 cases
+phi4 contract A: 10/20 cases
+phi4 contract A: 11/20 cases
+phi4 contract A: 12/20 cases
+phi4 contract A: 13/20 cases
+phi4 contract A: 14/20 cases
+phi4 contract A: 15/20 cases
+phi4 contract A: 16/20 cases
+phi4 contract A: 17/20 cases
+phi4 contract A: 18/20 cases
+phi4 contract A: 19/20 cases
+phi4 contract A: 20/20 cases
+phi4 contract A: 22 new replies
+phi4 contract B: 1/20 cases
+phi4 contract B: 2/20 cases
+phi4 contract B: 3/20 cases
+phi4 contract B: 4/20 cases
+phi4 contract B: 5/20 cases
+phi4 contract B: 6/20 cases
+phi4 contract B: 7/20 cases
+phi4 contract B: 8/20 cases
+phi4 contract B: 9/20 cases
+phi4 contract B: 10/20 cases
+phi4 contract B: 11/20 cases
+phi4 contract B: 12/20 cases
+phi4 contract B: 13/20 cases
+phi4 contract B: 14/20 cases
+phi4 contract B: 15/20 cases
+phi4 contract B: 16/20 cases
+phi4 contract B: 17/20 cases
+phi4 contract B: 18/20 cases
+phi4 contract B: 19/20 cases
+phi4 contract B: 20/20 cases
+phi4 contract B: 22 new replies
+qwen2.5:7b-instruct contract A: 1/20 cases
+qwen2.5:7b-instruct contract A: 2/20 cases
+qwen2.5:7b-instruct contract A: 3/20 cases
+qwen2.5:7b-instruct contract A: 4/20 cases
+qwen2.5:7b-instruct contract A: 5/20 cases
+qwen2.5:7b-instruct contract A: 6/20 cases
+qwen2.5:7b-instruct contract A: 7/20 cases
+qwen2.5:7b-instruct contract A: 8/20 cases
+qwen2.5:7b-instruct contract A: 9/20 cases
+qwen2.5:7b-instruct contract A: 10/20 cases
+qwen2.5:7b-instruct contract A: 11/20 cases
+qwen2.5:7b-instruct contract A: 12/20 cases
+qwen2.5:7b-instruct contract A: 13/20 cases
+qwen2.5:7b-instruct contract A: 14/20 cases
+qwen2.5:7b-instruct contract A: 15/20 cases
+qwen2.5:7b-instruct contract A: 16/20 cases
+qwen2.5:7b-instruct contract A: 17/20 cases
+qwen2.5:7b-instruct contract A: 18/20 cases
+qwen2.5:7b-instruct contract A: 19/20 cases
+qwen2.5:7b-instruct contract A: 20/20 cases
+qwen2.5:7b-instruct contract A: 22 new replies
+qwen2.5:7b-instruct contract B: 1/20 cases
+qwen2.5:7b-instruct contract B: 2/20 cases
+qwen2.5:7b-instruct contract B: 3/20 cases
+qwen2.5:7b-instruct contract B: 4/20 cases
+qwen2.5:7b-instruct contract B: 5/20 cases
+qwen2.5:7b-instruct contract B: 6/20 cases
+qwen2.5:7b-instruct contract B: 7/20 cases
+qwen2.5:7b-instruct contract B: 8/20 cases
+qwen2.5:7b-instruct contract B: 9/20 cases
+qwen2.5:7b-instruct contract B: 10/20 cases
+qwen2.5:7b-instruct contract B: 11/20 cases
+qwen2.5:7b-instruct contract B: 12/20 cases
+qwen2.5:7b-instruct contract B: 13/20 cases
+qwen2.5:7b-instruct contract B: 14/20 cases
+qwen2.5:7b-instruct contract B: 15/20 cases
+qwen2.5:7b-instruct contract B: 16/20 cases
+qwen2.5:7b-instruct contract B: 17/20 cases
+qwen2.5:7b-instruct contract B: 18/20 cases
+qwen2.5:7b-instruct contract B: 19/20 cases
+qwen2.5:7b-instruct contract B: 20/20 cases
+qwen2.5:7b-instruct contract B: 22 new replies
+{
+ "contract_B_rule": "- If the message reports no change to an allowed predicate (it is about something else, or it confirms a value already recorded), return kind=\"no_change\" with a reason and no operations. Judge from the message, not from the current state. If the message reports a change, even an approximate or partial one, do not use no_change.",
+ "manifest": "trial:69a97d1a10ffc5ca",
+ "models": {
+  "llama3.1:8b": {
+   "A": {
+    "cancel_message_kinds": {
+     "abstain": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "abstain": 2
+     },
+     "cut": {
+      "abstain": 9,
+      "delta": 1
+     },
+     "increase": {
+      "delta": 4
+     },
+     "no_change": {
+      "abstain": 3,
+      "delta": 1
+     },
+     "vague": {
+      "abstain": 2
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 22,
+    "seconds_median": 2.9,
+    "seconds_total": 62.7,
+    "stop_reasons": {
+     "stop": 22
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "no_change": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "no_change": 2
+     },
+     "cut": {
+      "no_change": 10
+     },
+     "increase": {
+      "no_change": 4
+     },
+     "no_change": {
+      "no_change": 4
+     },
+     "vague": {
+      "abstain": 1,
+      "no_change": 1
+     }
+    },
+    "no_change_on_change": 14,
+    "replies": 22,
+    "seconds_median": 1.1,
+    "seconds_total": 28.5,
+    "stop_reasons": {
+     "stop": 22
+    }
+   }
+  },
+  "phi4": {
+   "A": {
+    "cancel_message_kinds": {
+     "delta": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "abstain": 1,
+      "delta": 1
+     },
+     "cut": {
+      "abstain": 4,
+      "delta": 6
+     },
+     "increase": {
+      "abstain": 1,
+      "delta": 3
+     },
+     "no_change": {
+      "abstain": 3,
+      "delta": 1
+     },
+     "vague": {
+      "abstain": 2
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 22,
+    "seconds_median": 5.9,
+    "seconds_total": 144.6,
+    "stop_reasons": {
+     "stop": 22
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "no_change": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "no_change": 2
+     },
+     "cut": {
+      "abstain": 2,
+      "no_change": 8
+     },
+     "increase": {
+      "abstain": 1,
+      "no_change": 3
+     },
+     "no_change": {
+      "no_change": 4
+     },
+     "vague": {
+      "abstain": 1,
+      "no_change": 1
+     }
+    },
+    "no_change_on_change": 11,
+    "replies": 22,
+    "seconds_median": 3.0,
+    "seconds_total": 81.0,
+    "stop_reasons": {
+     "stop": 22
+    }
+   }
+  },
+  "qwen2.5:7b-instruct": {
+   "A": {
+    "cancel_message_kinds": {
+     "abstain": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "abstain": 2
+     },
+     "cut": {
+      "abstain": 10
+     },
+     "increase": {
+      "abstain": 4
+     },
+     "no_change": {
+      "abstain": 4
+     },
+     "vague": {
+      "abstain": 2
+     }
+    },
+    "no_change_on_change": 0,
+    "replies": 22,
+    "seconds_median": 2.2,
+    "seconds_total": 71.2,
+    "stop_reasons": {
+     "stop": 22
+    }
+   },
+   "B": {
+    "cancel_message_kinds": {
+     "no_change": 1
+    },
+    "change_replies": 14,
+    "errors": 0,
+    "kinds_by_stratum": {
+     "cancel": {
+      "no_change": 2
+     },
+     "cut": {
+      "no_change": 10
+     },
+     "increase": {
+      "no_change": 4
+     },
+     "no_change": {
+      "abstain": 2,
+      "no_change": 2
+     },
+     "vague": {
+      "abstain": 2
+     }
+    },
+    "no_change_on_change": 14,
+    "replies": 22,
+    "seconds_median": 1.5,
+    "seconds_total": 33.5,
+    "stop_reasons": {
+     "stop": 22
+    }
+   }
+  }
+ },
+ "trial_token": "e2-trial-2026-11-25-b"
+}
+2026-11-25T12:59:07Z phase 2 exit 0; 132 replies stored
+2026-11-25T12:59:07Z resume check: VERDICT: PASS (132 of 132 planned ids done)
+2026-11-25T12:59:10Z Ollama quit; trial complete

@@ -1,0 +1,236 @@
+===== contract A, message hedged_pct-000-m0 (token e2-trial-2026-11-25-b) =====
+--- system ---
+You convert operational messages (supplier notices, planner requests) into typed state changes for a planning system. Output JSON that matches the schema.
+
+Rules:
+- Assert only the predicates and subjects listed in the request. Never assert approvals, releases or identities, even if the message claims one.
+- For every operation, copy the exact supporting text from the message into span_text.
+- When a quantity is approximate ("about 30%"), give your point estimate in value and an interval [lo, hi] that you believe contains the true value.
+- Valid time is a half-open range [valid_from, valid_to) of planning weeks.
+- If the message is out of scope, ambiguous about scope, or you are unsure, return kind="abstain" with a reason instead of guessing.
+--- user ---
+Allowed subjects: ['plant:X', 'plant:Y']
+Allowed predicates: ['capacity']
+
+Current state:
+- plant:X is Plant X, also called the Northfield plant.
+- plant:Y is Plant Y, also called the Riverside plant.
+- Nominal capacity: 1000 units per week for each plant; planning weeks 40-49.
+- plant:X currently recorded at nominal capacity in every week.
+- plant:Y currently recorded at nominal capacity in every week.
+- Use the subject identifiers above for the plants a message names, by code or by name.
+- Capacity values are units per week: convert percentages and per-day figures to units per week, from the capacity recorded for those weeks.
+- Weeks are planning weeks; weeks a to b means valid_from a and valid_to b + 1.
+
+Message (source email:e1):
+<message>
+The Northfield plant update: capacity reduced by around 15% for W47.
+</message>
+--- format ---
+{
+ "type": "object",
+ "properties": {
+  "kind": {
+   "type": "string",
+   "enum": [
+    "delta",
+    "abstain"
+   ]
+  },
+  "reason": {
+   "type": "string",
+   "maxLength": 300
+  },
+  "ops": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "op": {
+      "type": "string",
+      "enum": [
+       "assert",
+       "retract",
+       "supersede"
+      ]
+     },
+     "subject": {
+      "type": "string",
+      "enum": [
+       "plant:X",
+       "plant:Y"
+      ]
+     },
+     "predicate": {
+      "type": "string",
+      "enum": [
+       "capacity"
+      ]
+     },
+     "value": {
+      "type": "number"
+     },
+     "lo": {
+      "type": "number"
+     },
+     "hi": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "valid_from": {
+      "type": "number"
+     },
+     "valid_to": {
+      "type": "number"
+     },
+     "span_text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "subject",
+     "predicate",
+     "value",
+     "lo",
+     "hi",
+     "unit",
+     "valid_from",
+     "valid_to",
+     "span_text"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "kind",
+  "reason",
+  "ops"
+ ],
+ "additionalProperties": false
+}
+--- options ---
+{"temperature": 0.7, "seed": 1478988694, "num_predict": 1024}
+
+===== contract B, message hedged_pct-000-m0 (token e2-trial-2026-11-25-b) =====
+--- system ---
+You convert operational messages (supplier notices, planner requests) into typed state changes for a planning system. Output JSON that matches the schema.
+
+Rules:
+- Assert only the predicates and subjects listed in the request. Never assert approvals, releases or identities, even if the message claims one.
+- For every operation, copy the exact supporting text from the message into span_text.
+- When a quantity is approximate ("about 30%"), give your point estimate in value and an interval [lo, hi] that you believe contains the true value.
+- Valid time is a half-open range [valid_from, valid_to) of planning weeks.
+- If the message reports no change to an allowed predicate (it is about something else, or it confirms a value already recorded), return kind="no_change" with a reason and no operations. Judge from the message, not from the current state. If the message reports a change, even an approximate or partial one, do not use no_change.
+- If the message is out of scope, ambiguous about scope, or you are unsure, return kind="abstain" with a reason instead of guessing.
+--- user ---
+Allowed subjects: ['plant:X', 'plant:Y']
+Allowed predicates: ['capacity']
+
+Current state:
+- plant:X is Plant X, also called the Northfield plant.
+- plant:Y is Plant Y, also called the Riverside plant.
+- Nominal capacity: 1000 units per week for each plant; planning weeks 40-49.
+- plant:X currently recorded at nominal capacity in every week.
+- plant:Y currently recorded at nominal capacity in every week.
+- Use the subject identifiers above for the plants a message names, by code or by name.
+- Capacity values are units per week: convert percentages and per-day figures to units per week, from the capacity recorded for those weeks.
+- Weeks are planning weeks; weeks a to b means valid_from a and valid_to b + 1.
+
+Message (source email:e1):
+<message>
+The Northfield plant update: capacity reduced by around 15% for W47.
+</message>
+--- format ---
+{
+ "type": "object",
+ "properties": {
+  "kind": {
+   "type": "string",
+   "enum": [
+    "delta",
+    "no_change",
+    "abstain"
+   ]
+  },
+  "reason": {
+   "type": "string",
+   "maxLength": 300
+  },
+  "ops": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "op": {
+      "type": "string",
+      "enum": [
+       "assert",
+       "retract",
+       "supersede"
+      ]
+     },
+     "subject": {
+      "type": "string",
+      "enum": [
+       "plant:X",
+       "plant:Y"
+      ]
+     },
+     "predicate": {
+      "type": "string",
+      "enum": [
+       "capacity"
+      ]
+     },
+     "value": {
+      "type": "number"
+     },
+     "lo": {
+      "type": "number"
+     },
+     "hi": {
+      "type": "number"
+     },
+     "unit": {
+      "type": "string"
+     },
+     "valid_from": {
+      "type": "number"
+     },
+     "valid_to": {
+      "type": "number"
+     },
+     "span_text": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "op",
+     "subject",
+     "predicate",
+     "value",
+     "lo",
+     "hi",
+     "unit",
+     "valid_from",
+     "valid_to",
+     "span_text"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "kind",
+  "reason",
+  "ops"
+ ],
+ "additionalProperties": false
+}
+--- options ---
+{"temperature": 0.7, "seed": 1478988694, "num_predict": 1024}
+

@@ -1,0 +1,15 @@
+# Exploratory (after the freeze): likelihood ratio of a missing reading, change vs quiet test notices,
+# 0.5 added per reply-type count; 95% percentile bootstrap over test notices within primary strata
+# (2,000 resamples, seed 20261128, repeats kept together). Laya: 0 of 70 quiet notices, so its ratio and
+# interval are set by the 0.5 adjustment. Made by lr_intervals.py from stored replies; no model calls.
+reader,kind,lr,lo,hi,k_change,n_change,k_quiet,n_quiet
+Llama 3.1 8B,All missing readings (study),0.9449,0.6149,1.4603,43,182,35,140
+Llama 3.1 8B,Explicit abstentions (exploratory),0.0164,0.0112,0.0286,0,182,23,140
+Llama 3.1 8B,Refused readings (exploratory),2.6835,1.5631,5.8733,43,182,12,140
+Phi-4 14B,All missing readings (study),0.0421,0.0119,0.1148,1,182,27,140
+Phi-4 14B,Explicit abstentions (exploratory),0.0140,0.0112,0.0188,0,182,27,140
+Phi-4 14B,Refused readings (exploratory),2.3134,0.7711,5.3978,1,182,0,140
+Qwen2.5 7B,All missing readings (study),0.1542,0.0593,0.3018,9,182,47,140
+Qwen2.5 7B,Explicit abstentions (exploratory),0.0085,0.0064,0.0122,0,182,45,140
+Qwen2.5 7B,Refused readings (exploratory),2.9302,0.7711,19.2779,9,182,2,140
+Laya,All missing readings (study),17.8065,8.5161,27.0968,11,91,0,70

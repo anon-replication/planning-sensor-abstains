@@ -1,0 +1,20 @@
+Llama  frozen    primary: rule 0.1600; vs keep -0.1197 [-0.1630,-0.0785]; vs always-hold +0.0046 [-0.0020,+0.0119]; vs calibration-free +0.0128 [+0.0068,+0.0193]; hedged now 15.5%, waiting 68.1%
+Llama  frozen    grid: below/above keep 216/3 (free 141, paid 75, above by at most 0.0098); always-hold 110/111 (free below 0); confirm-wait below 272; hedge-now below 288; calibration-free 90/129 (free above 108, free below 0)
+Llama  corrected primary: rule 0.1598; vs keep -0.1199 [-0.1633,-0.0787]; vs always-hold +0.0046 [-0.0020,+0.0119]; vs calibration-free +0.0128 [+0.0068,+0.0193]; hedged now 15.5%, waiting 68.1%
+Llama  corrected grid: below/above keep 219/2 (free 142, paid 77, above by at most 0.0058); always-hold 110/114 (free below 0); confirm-wait below 272; hedge-now below 288; calibration-free 90/131 (free above 109, free below 0)
+Llama  largest change in a mean loss (rule, always-hold, confirm-wait) over 288 settings: 0.0093
+Phi-4  frozen    primary: rule 0.0556; vs keep -0.0402 [-0.0779,-0.0073]; vs always-hold -0.0211 [-0.0277,-0.0118]; vs calibration-free -0.0079 [-0.0150,+0.0017]; hedged now 16.3%, waiting 28.7%
+Phi-4  frozen    grid: below/above keep 168/12 (free 138, paid 30, above by at most 0.0007); always-hold 144/9 (free below 0); confirm-wait below 286; hedge-now below 288; calibration-free 131/9 (free above 9, free below 0)
+Phi-4  corrected primary: rule 0.0556; vs keep -0.0402 [-0.0779,-0.0073]; vs always-hold -0.0210 [-0.0276,-0.0118]; vs calibration-free -0.0078 [-0.0149,+0.0017]; hedged now 12.1%, waiting 33.0%
+Phi-4  corrected grid: below/above keep 168/12 (free 138, paid 30, above by at most 0.0007); always-hold 144/18 (free below 0); confirm-wait below 286; hedge-now below 288; calibration-free 130/18 (free above 18, free below 0)
+Phi-4  largest change in a mean loss (rule, always-hold, confirm-wait) over 288 settings: 0.0011
+Qwen   frozen    primary: rule 0.1984; vs keep -0.1053 [-0.1587,-0.0591]; vs always-hold -0.0117 [-0.0203,-0.0009]; vs calibration-free -0.0071 [-0.0157,+0.0043]; hedged now 13.8%, waiting 42.1%
+Qwen   frozen    grid: below/above keep 234/8 (free 144, paid 90, above by at most 0.0038); always-hold 274/0 (free below 130); confirm-wait below 288; hedge-now below 285; calibration-free 266/0 (free above 0, free below 130)
+Qwen   corrected primary: rule 0.1983; vs keep -0.1054 [-0.1590,-0.0592]; vs always-hold -0.0110 [-0.0196,-0.0003]; vs calibration-free -0.0064 [-0.0150,+0.0049]; hedged now 0.0%, waiting 55.9%
+Qwen   corrected grid: below/above keep 238/4 (free 144, paid 94, above by at most 0.0038); always-hold 207/0 (free below 63); confirm-wait below 288; hedge-now below 285; calibration-free 196/0 (free above 0, free below 63)
+Qwen   largest change in a mean loss (rule, always-hold, confirm-wait) over 288 settings: 0.0073
+Laya   frozen    primary: rule 0.1862; vs keep -0.3509 [-0.3875,-0.3140]; vs always-hold +0.0067 [+0.0032,+0.0104]; vs calibration-free +0.0067 [+0.0032,+0.0104]; hedged now 0.0%, waiting 100.0%
+Laya   frozen    grid: below/above keep 210/15 (free 144, paid 66, above by at most 0.0050); always-hold 58/117 (free below 0); confirm-wait below 283; hedge-now below 288; calibration-free 58/117 (free above 63, free below 0)
+Laya   corrected primary: rule 0.1862; vs keep -0.3509 [-0.3875,-0.3140]; vs always-hold +0.0067 [+0.0032,+0.0104]; vs calibration-free +0.0067 [+0.0032,+0.0104]; hedged now 0.0%, waiting 100.0%
+Laya   corrected grid: below/above keep 210/17 (free 144, paid 66, above by at most 0.0049); always-hold 56/119 (free below 0); confirm-wait below 283; hedge-now below 288; calibration-free 56/119 (free above 63, free below 0)
+Laya   largest change in a mean loss (rule, always-hold, confirm-wait) over 288 settings: 0.0050

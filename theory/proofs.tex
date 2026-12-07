@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hyphens]{url}
+\usepackage[round]{natbib}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}{Remark}
+\newtheorem*{assumption}{Standing assumptions}
+
+\newcommand{\Gb}{\Gamma(\bot)}
+\newcommand{\Frb}{F_{\mathrm{rob}}(\bot)}
+\newcommand{\E}{\mathbb{E}}
+
+\title{Full proofs for ``Planning When the Sensor Abstains:\\Release Policies Under Uncertain Language Model Readings''}
+\author{Anonymous supplement}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document gives complete proofs of the results that the paper states with proof sketches: Proposition~1, Lemma~1, Propositions~2 to~4, Theorem~1 and Corollary~1. Numbering, notation and assumptions follow the paper. The scripts in \texttt{theory/} check the same statements numerically; Section~\ref{s:checks} lists which script checks which result.
+
+\section{Setting and notation}
+
+A release chooses an action $x$ from the actions $X_t$ open at decision time $t$. Constraints $C$ define a closed feasible set $F(S)\subseteq X_t$ for each state $S$, and $F(S)$ depends only on the values of the keys that $C$ reads. The stored state before message $m$ is $S_0$, correct on the keys that $C$ reads. The message may change the state by any effect in $D(m)$, and the true state is $S^*=S_0\oplus\delta^*$. The reader returns a reported set $\hat\Gamma$ or $\bot$, and
+\[
+\Gb=\{S_0\oplus\delta:\ \delta\in D(m),\ \Pr[\bot\mid m,\delta]>0\}.
+\]
+The standing plan is $x^{\mathrm{sp}}$, the action that adds nothing to the commitments in force is $x^0$, and $x^K$ is the plan the gate releases on $S_0$. A feasible no-op exists if $x^0\in F(S)$ for every $S\in\Gb$.
+
+\begin{assumption}
+Throughout, the encoded constraints are correct (the feasible set of state $S$ is $F(S)$) and the released action is executed as released. These are the two assumptions stated in the paper's Problem section. The proofs also use the following conventions of the paper's model, which we state explicitly: $F(S)$ depends only on the values of the keys that $C$ reads; and a key's release options stay open until its lock time.
+\end{assumption}
+
+A response is \emph{sound} after $\bot$ if every action it may execute lies in $F(S^*)$ for every $S^*\in\Gb$. Losses are nonnegative: the loss of a response is $\lambda$ times its violation probability plus the output lost relative to the best plan in the true state. In particular $A_r\ge0$ and $B_r\ge0$ for every response $r$, and $B_K=0$ because $x^K$ is the best plan when $S^*=S_0$.
+
+\section{One decision}
+
+\begin{proposition}[Sound responses without a new observation]\label{p:sound}
+Let $\Frb=\bigcap_{S\in\Gb}F(S)$. A response that chooses its action from $\bot$, $S_0$ and $C$ alone guarantees $x\in F(S^*)$ for every $S^*\in\Gb$ if and only if every action it may execute lies in $\Frb$. In particular:
+(a) keep is sound if and only if $x^K\in\Frb$;
+(b) if $x^0=x^{\mathrm{sp}}=x^K$, hold and keep execute the same action in every state;
+(c) hedge$(K)$ is sound if $K$ contains every key read by $C$ that some $\delta\in D(m)$ changes, every value these keys can take lies in its declared domain, and either $\bigcap_{S\in\hat\Gamma_K}F(S)\neq\varnothing$ or a feasible no-op exists;
+(d) if $\Frb=\varnothing$, no response without a new observation is sound.
+\end{proposition}
+
+\begin{proof}
+A response that uses only $\bot$, $S_0$ and $C$ receives the same inputs whatever the true state in $\Gb$ is. Its set $\mathcal X$ of possible executed actions (one action if it is deterministic, the support of its distribution otherwise: the smallest closed set of probability one, so every open set that meets it has positive probability) is therefore the same for every $S^*\in\Gb$; by the standing assumptions, the executed action is the released one and its feasibility is decided by $F(S^*)$.
+
+($\Leftarrow$) If $\mathcal X\subseteq\Frb$, then every $x\in\mathcal X$ lies in $F(S)$ for every $S\in\Gb$, in particular in $F(S^*)$.
+
+($\Rightarrow$) If some $x\in\mathcal X$ is not in $\Frb$, there is $S\in\Gb$ with $x\notin F(S)$. Because $S\in\Gb$, the reader returns $\bot$ in state $S$ with positive probability. Since $F(S)$ is closed, its complement $U$ is an open neighbourhood of $x$, and because $x$ lies in the support of the executed action, which does not depend on the state, the response executes an action in $U$ with positive probability. Every such action violates $F(S)$, so compliance is not guaranteed. (For a deterministic response, $U$ contains the one executed action.)
+
+(a) Keep executes $x^K$ deterministically, so $\mathcal X=\{x^K\}$. If one effect $\delta\in D(m)$ with $\Pr[\bot\mid m,\delta]>0$ makes $x^K$ infeasible, then $x^K\notin\Frb$, whatever the value of that probability.
+
+(b) Hold executes $x^0$, which equals $x^K$, the action of keep. The two responses execute the same action in every state, so their violations and output agree state by state.
+
+(c) Let $S=S_0\oplus\delta\in\Gb$. On the keys that $C$ reads, $S$ agrees with $S_0$ outside $K$ (no effect changes such a key outside $K$), and its values on $K$, changed or stored, lie in their declared domains by hypothesis. The set $\hat\Gamma_K$ replaces every key in $K$ by its declared domain and keeps $S_0$ elsewhere, so it contains a state $S'$ that agrees with $S$ on every key $C$ reads; hence $F(S)=F(S')$. Therefore $\bigcap_{S'\in\hat\Gamma_K}F(S')\subseteq F(S)$ for every $S\in\Gb$, that is, $\bigcap_{S'\in\hat\Gamma_K}F(S')\subseteq\Frb$. If this intersection is nonempty, hedge releases an action from it, which lies in $\Frb$. Otherwise hedge releases $x^0$, and a feasible no-op means $x^0\in F(S)$ for every $S\in\Gb$, so $x^0\in\Frb$. In both cases hedge is sound by the main statement.
+
+(d) If $\Frb=\varnothing$, no nonempty $\mathcal X$ lies in $\Frb$. \qedhere
+\end{proof}
+
+For interval-valued linear constraints, the intersection in (c) is computed by substituting the worst value of each uncertain coefficient \citep{soyster1973convex}. The guarantee is the worst-case guarantee of robust optimization \citep{bental2009robust}.
+
+\begin{lemma}[Abstention as evidence]\label{l:evidence}
+Let $p$ be the share of change notices in a decision class, $a_c=\Pr[\bot\mid\text{change}]>0$, $a_q=\Pr[\bot\mid\text{quiet}]>0$ and $\Lambda=a_c/a_q$. Then
+\[
+\pi=\Pr[\text{change}\mid\bot]=\frac{\Lambda p}{\Lambda p+1-p}.
+\]
+If keep violates with probability $v_K$ on a change notice after $\bot$ and never on a quiet one, it violates after an abstention with probability $\pi v_K$ and per message with probability $p\,a_c\,v_K$.
+\end{lemma}
+
+\begin{proof}
+By Bayes' rule, $\pi=p\,a_c/(p\,a_c+(1-p)\,a_q)$; dividing numerator and denominator by $a_q>0$ gives the formula. On a quiet notice $S^*=S_0$, and $x^K$, the gate's release on $S_0$, is feasible in $F(S_0)$, so keep does not violate. Hence
+$\Pr[\text{violation}\mid\bot]=\pi v_K+(1-\pi)\cdot0=\pi v_K$, and
+$\Pr[\bot,\text{violation}]=\Pr[\text{change}]\Pr[\bot\mid\text{change}]\,v_K=p\,a_c\,v_K$.
+\end{proof}
+
+\begin{proposition}[Threshold rule]\label{p:choice}
+Let $L_r(\pi)=\pi A_r+(1-\pi)B_r$ for each response $r$ in a finite set.
+(a) The set of $\pi\in[0,1]$ on which a given response is optimal is an interval, and the optimal responses occur in order of nonincreasing $A_r-B_r$ as $\pi$ grows. Keep is optimal if and only if $\pi\le\pi_1=\min_{r:\,A_r<A_K}B_r/(A_K-A_r+B_r)$, with $\pi_1=1$ when no response has $A_r<A_K$.
+(b) If the query's read is exact when it is not stale and its arrival and staleness are independent of the state, query$(q,s,f)$ at cost $c$ has $A_Q=c+qsA_K+(1-q)A_f$ and $B_Q=c+(1-q)B_f$, and it beats $f$ if and only if $c<q[\pi(A_f-sA_K)+(1-\pi)B_f]$.
+(c) If $x^0=x^{\mathrm{sp}}=x^K$, hold coincides with keep, and a query with fallback keep pays if and only if $q>q_{\min}=c/(\pi(1-s)A_K)$, with $q_{\min}=\infty$ if $\pi(1-s)A_K=0$.
+\end{proposition}
+
+\begin{proof}
+(a) Each $L_r(\pi)=B_r+\pi(A_r-B_r)$ is affine. Response $r$ is optimal at $\pi$ if and only if $L_r(\pi)-L_{r'}(\pi)\le0$ for every $r'$. Each of these finitely many conditions is an affine inequality in $\pi$ and so defines an interval of $[0,1]$; their intersection is an interval. The lower envelope $L^*(\pi)=\min_rL_r(\pi)$ is a minimum of affine functions, hence concave and piecewise affine \citep[cf.\ the one-step case of][]{smallwood1973optimal}. On each piece it coincides with some $L_r$ and has slope $A_r-B_r$. Concavity makes these slopes nonincreasing from left to right, so the responses optimal on successive pieces have nonincreasing $A_r-B_r$.
+
+For keep, $L_K(\pi)=\pi A_K$ because $B_K=0$. Keep is optimal at $\pi$ if and only if $\pi(A_K-A_r+B_r)\le B_r$ for every $r$. If $A_r\ge A_K$, then $A_K-A_r+B_r\le B_r$, and since $B_r\ge0$ and $\pi\in[0,1]$, the left side is at most $\max\{0,A_K-A_r+B_r\}\le B_r$; the condition always holds. If $A_r<A_K$, then $A_K-A_r+B_r>0$, and the condition is $\pi\le B_r/(A_K-A_r+B_r)$. Taking the minimum over these $r$ gives $\pi_1$; when there is none, every $\pi\in[0,1]$ qualifies.
+
+(b) The query returns before the deadline with probability $q$. Given that it returns, it is fresh with probability $1-s$; the gate then decides on the true state, releases the best plan and loses nothing on either kind of notice. With probability $s$ it is stale and returns $S_0$; the gate releases $x^K$, which loses $A_K$ in expectation on a change notice (staleness is independent of the state, so the conditional expectation is unchanged) and nothing on a quiet one. With probability $1-q$ the fallback applies, with losses $A_f$ and $B_f$. The cost $c$ is paid in every case. This gives $A_Q$ and $B_Q$. Then
+\[
+L_Q(\pi)-L_f(\pi)=c+\pi(qsA_K-qA_f)-(1-\pi)qB_f=c-q\big[\pi(A_f-sA_K)+(1-\pi)B_f\big],
+\]
+which is negative exactly under the stated condition.
+
+(c) By Proposition~\ref{p:sound}(b), hold executes $x^K$ in every state, so $A_{\mathrm{hold}}=A_K$ and $B_{\mathrm{hold}}=0$. With fallback keep, $A_f=A_K$ and $B_f=0$, and the condition of (b) becomes $c<q\pi(1-s)A_K$. If $\pi(1-s)A_K>0$, this is $q>q_{\min}$. If it is 0, the condition reads $c<0$, which never holds for $c\ge0$, matching $q_{\min}=\infty$.
+\end{proof}
+
+\section{Several epochs}
+
+The notice affects keys $k=1,\dots,n$ (plant-weeks). Key $k$ locks at period $\tau_k$; if no release is sent by then, keep executes the standing plan's quantity. Periods are $t=0,1,\dots$. Key $k$ has losses $A_{k,r}$ and $B_{k,r}$ on change and quiet notices, with $B_{k,K}=0$, and $L_k(\pi)=\min_r[\pi A_{k,r}+(1-\pi)B_{k,r}]$ over keep and hedge. A confirmation costs $\kappa$. If sent at period $t$, it arrives in period $t+d$; in Propositions~\ref{p:query} and~\ref{p:defer} and Corollary~\ref{c:shared}, $\Pr[d=j]=\rho(1-\rho)^{j-1}$ for $j\ge1$, with $0<\rho\le1$. A reply that arrives in period $t'$ is seen before the decisions of period $t'$, and it can be used for key $k$ if $t'\le\tau_k$. A reply is fresh with probability $1-s$ and then reveals the state; a stale reply reports $S_0$ for every key. Arrival and staleness do not depend on the state or on any release. The paper gives staleness a single probability $s$, which does not vary with the send time or the delay; we use the model in that form. Consequently, while no reply has arrived, the planner observes nothing that depends on the state, and the belief stays at $\pi$.
+
+Two consequences are used repeatedly. First, \emph{after a reply nothing more is learned}, so any action taken after a reply is best taken at once. Second, \emph{before a reply or a send, the only observation is the period itself}, so a randomized choice of when to act is a mixture of deterministic choices and cannot do better than the best of them.
+
+\begin{proposition}[Free waiting]\label{p:query}
+Suppose waiting costs nothing. (a) Some optimal policy releases every key at its lock time. (b) A reply that arrives by $\tau_k$ lowers the expected loss of key $k$ from $L_k(\pi)$ to $L^s_k(\pi)=\min_r[\pi sA_{k,r}+(1-\pi)B_{k,r}]$, so its value is $G_k(\pi)=L_k(\pi)-L^s_k(\pi)\ge0$, which is $0$ when $s=1$. (c) With at most one confirmation, an optimal policy releases each key at $\tau_k$ by the threshold rule on its current belief, and a send at period $t$ pays if and only if $\sum_kQ_k(t)G_k(\pi)>\kappa$, where $Q_k(t)=1-(1-\rho)^{\tau_k-t}$ for $t<\tau_k$ and $Q_k(t)=0$ otherwise. The left side is nonincreasing in $t$, so a worthwhile confirmation is sent at period 0. For one key with $\kappa<G$ and $0<\rho<1$, the last period at which sending pays is $t^*=\tau-\lfloor x\rfloor-1$, with $x=\ln(1-\kappa/G)/\ln(1-\rho)$.
+\end{proposition}
+
+\begin{proof}
+(a) Take any policy and change it so that each key $k$ is released at $\tau_k$ with the action the policy would have released earlier. The earlier action was chosen from the information available at the earlier period, which is also available at $\tau_k$, so the modified policy can be implemented. Releases do not affect arrivals, staleness or other keys' losses, and waiting is free, so every key's loss and the confirmation cost are unchanged path by path.
+
+(b) Suppose a reply has arrived by $\tau_k$. With probability $\pi(1-s)$ it is fresh and shows the change; key $k$ is then released exactly, with loss $0$, the least possible loss. Otherwise the reply reports no change. This happens with probability $\pi s+1-\pi$, and the posterior is $\pi'=\pi s/(\pi s+1-\pi)$ when this probability is positive. The best response then has loss $L_k(\pi')$, and
+\[
+(\pi s+1-\pi)L_k(\pi')=\min_r\big[\pi sA_{k,r}+(1-\pi)B_{k,r}\big]=L^s_k(\pi),
+\]
+because multiplying a minimum of affine functions by a positive constant multiplies each of them. (If $\pi s+1-\pi=0$, the reply always shows the change and both sides are 0.) The expected loss is therefore $L^s_k(\pi)$. Since $A_{k,r}\ge0$ and $s\le1$, $\pi sA_{k,r}\le\pi A_{k,r}$ for every $r$, so $L^s_k\le L_k$; at $s=1$ the two coincide.
+
+(c) By (a), each key is decided at $\tau_k$, by Proposition~\ref{p:choice}(a) on its belief at that time. Before the send nothing is observed, so the send period is a deterministic $t$ (or never). A confirmation sent at $t$ is usable for key $k$ if $t+d\le\tau_k$, which has probability $\Pr[d\le\tau_k-t]=1-(1-\rho)^{\tau_k-t}=Q_k(t)$ for $t<\tau_k$ and $0$ otherwise. By (b), the expected total loss is
+\[
+\kappa+\sum_k\big[Q_k(t)L^s_k(\pi)+(1-Q_k(t))L_k(\pi)\big]=\sum_kL_k(\pi)+\kappa-\sum_kQ_k(t)G_k(\pi),
+\]
+compared with $\sum_kL_k(\pi)$ without a send. Each $Q_k$ is nonincreasing in $t$ and $G_k\ge0$, so the saving is nonincreasing in $t$ and is largest at $t=0$.
+For one key with $0\le\kappa<G$ and $0<\rho<1$, $Q(t)G>\kappa$ if and only if $(1-\rho)^{\tau-t}<1-\kappa/G$. Taking logarithms and dividing by $\ln(1-\rho)<0$, this is $\tau-t>x$ with $x=\ln(1-\kappa/G)/\ln(1-\rho)\ge0$. As $\tau-t$ is an integer, this is $\tau-t\ge\lfloor x\rfloor+1$, that is, $t\le\tau-\lfloor x\rfloor-1$. (If this bound is negative, no send pays.)
+\end{proof}
+
+\subsection{Costly late changes}
+
+A change to key $k$ made at period $t$ costs $h(t)$, with $h$ nondecreasing. A change commits: once a key is hedged or released exactly, later replies are ignored for it. For one key (we drop $k$), write $L_H(\pi)=\pi A_H+(1-\pi)B_H$ and $H_t=L_H(\pi)+h(t)$ for hedging at $t$ without a reply. Let $\ell_K$ be keep's loss in the revealed state on a change notice, so $\E[\ell_K\mid\text{change}]=A_K$, and let
+\[
+m(t)=\E[\min\{h(t),\ell_K\}\mid\text{change}].
+\]
+
+\begin{lemma}[Loss on a reply]\label{l:reply}
+Let the confirmation have been sent at period 0, and let the reply arrive in period $t\le\tau$ while the key is still open. With per-key responses, the least expected loss from then on is
+\[
+R_t=\pi(1-s)\,m(t)+\min\big\{\pi sA_K,\ \pi sA_H+(1-\pi)B_H+(\pi s+1-\pi)h(t)\big\}.
+\]
+As a function of $y=h(t)$, $R_t=\varphi(y)$ with $\varphi$ nondecreasing and $1$-Lipschitz: $0\le\varphi(y')-\varphi(y)\le y'-y$ for $y\le y'$.
+\end{lemma}
+
+\begin{proof}
+With probability $\pi(1-s)$, the reply is fresh and shows the change. The state is then known, and the planner can release exactly now, at loss $0$ plus $h(t)$, or keep, at loss $\ell_K$. Hedging costs at least as much as the exact release, and any later change costs $h(t')\ge h(t)$ with nothing more to learn. The expected loss is $\E[\min\{h(t),\ell_K\}\mid\text{change, fresh}]=m(t)$, because freshness is independent of the state.
+
+Otherwise the reply shows no change. Of this event, probability $\pi s$ belongs to a change notice with a stale reply and $1-\pi$ to a quiet notice. Keep costs $\pi sA_K$ (again by independence of staleness), and a hedge now costs $\pi sA_H+(1-\pi)B_H+(\pi s+1-\pi)h(t)$. A later hedge costs more and brings no information, and an exact release is impossible because the state is unknown. Adding the two events gives $R_t$.
+
+For the Lipschitz bound: $y\mapsto\min\{y,\ell_K\}$ is nondecreasing with slope 0 or 1, so $y\mapsto\pi(1-s)\E[\min\{y,\ell_K\}]$ is nondecreasing and $\pi(1-s)$-Lipschitz. The minimum of a constant and an affine function with slope $\pi s+1-\pi\ge0$ is nondecreasing and $(\pi s+1-\pi)$-Lipschitz. The sum is nondecreasing and Lipschitz with constant $\pi(1-s)+\pi s+1-\pi=1$.
+\end{proof}
+
+\begin{remark}
+If $\ell_K$ takes one value on a change notice, $m(t)=\min\{h(t),A_K\}$. In general, Jensen's inequality gives $m(t)\le\min\{h(t),A_K\}$, with equality if and only if $\ell_K\ge h(t)$ almost surely or $\ell_K\le h(t)$ almost surely on a change notice. Most scripts in \texttt{theory/} use one changed state per key, where the two coincide. \texttt{check\_state\_level.py} draws several changed states per key, with different keep losses, and solves the problem from those states without using any formula for $R_t$; it confirms the results with $m(t)$ and shows where $\min\{h(t),A_K\}$ differs.
+\end{remark}
+
+\begin{proposition}[Hedge now or wait]\label{p:defer}
+Assume geometric reply delay and nondecreasing concave $h$. (a) Some optimal policy either hedges at period 0 or waits: it acts on the reply if one arrives by $\tau$, and otherwise chooses keep or hedge at $\tau$. (b) The beliefs $\pi$ for which hedging at once is optimal form an interval, possibly empty.
+\end{proposition}
+
+\begin{proof}
+Before a reply, the only observation is the period, so (by the second consequence above) it suffices to compare deterministic plans: ``hedge at $T$ unless the reply came first'' for $T\in\{0,\dots,\tau-1\}$, and ``wait'', which acts on a reply by $\tau$ and otherwise takes the cheaper of keep and hedge at $\tau$. After a reply in period $t$, Lemma~\ref{l:reply} gives the loss $R_t$. For $T\in\{0,\dots,\tau\}$, let
+\[
+\widetilde F(T)=\sum_{j=1}^{T}\rho(1-\rho)^{j-1}R_j+(1-\rho)^TH_T
+\]
+be the loss of ``hedge at $T$ unless the reply came first'', with $T=\tau$ included. Waiting has loss $W^{\mathrm{wait}}=\sum_{j=1}^{\tau}\rho(1-\rho)^{j-1}R_j+(1-\rho)^\tau\min\{\pi A_K,H_\tau\}\le\widetilde F(\tau)$. The optimum is therefore $\min\{\min_{0\le T<\tau}\widetilde F(T),\,W^{\mathrm{wait}}\}$.
+
+Direct subtraction gives $\widetilde F(T+1)-\widetilde F(T)=(1-\rho)^T\Delta_T$ with $\Delta_T=\rho R_{T+1}+(1-\rho)H_{T+1}-H_T$, for $0\le T<\tau$. For $0\le T\le\tau-2$,
+\[
+\Delta_{T+1}-\Delta_T=\rho(R_{T+2}-R_{T+1})+(1-\rho)\big(h(T+2)-h(T+1)\big)-\big(h(T+1)-h(T)\big).
+\]
+By Lemma~\ref{l:reply} and because $h$ is nondecreasing, $R_{T+2}-R_{T+1}=\varphi(h(T+2))-\varphi(h(T+1))\le h(T+2)-h(T+1)$. Hence $\Delta_{T+1}-\Delta_T\le h(T+2)-2h(T+1)+h(T)\le0$ by concavity of $h$. So $\Delta_T$ is nonincreasing in $T$, and since $(1-\rho)^T\ge0$, each increment of $\widetilde F$ is a nonnegative multiple of $\Delta_T$: the increments are nonnegative up to some index and nonpositive after it. A sequence whose increments change sign at most once, from nonnegative to nonpositive, attains its minimum at an endpoint, so $\min_{0\le T\le\tau}\widetilde F(T)=\min\{\widetilde F(0),\widetilde F(\tau)\}$. With $W^{\mathrm{wait}}\le\widetilde F(\tau)$, the optimum is $\min\{\widetilde F(0),W^{\mathrm{wait}}\}$, attained by hedging at 0 or by waiting, which proves (a). Write $F(0)=\widetilde F(0)=H_0$.
+
+(b) $F(0)=\pi A_H+(1-\pi)B_H+h(0)$ is affine in $\pi$. In $W^{\mathrm{wait}}$, each $R_j$ is the sum of $\pi(1-s)m(j)$, affine in $\pi$ (as $m(j)$ is conditional on a change), and a minimum of two affine functions of $\pi$, which is concave; $\min\{\pi A_K,H_\tau\}$ is also a minimum of affine functions. A nonnegative combination of concave functions is concave, so $W^{\mathrm{wait}}$ is concave in $\pi$ and $F(0)-W^{\mathrm{wait}}$ is convex. Its sublevel set $\{\pi\in[0,1]:F(0)\le W^{\mathrm{wait}}\}$ is convex, that is, an interval, possibly empty.
+\end{proof}
+
+
+\begin{remark}[Convex costs]
+With convex $h$, the second difference can be positive and an interior hedge time can be optimal. Take $h(t)=0.2t^3$, $\tau=2$, $\rho=\pi=0.5$, $s=0$, $A_K=4$ (one changed state, so $m(t)=\min\{h(t),4\}$), $A_H=0.5$ and $B_H=1$. Then $L_H=0.75$, $h(0)=0$, $h(1)=0.2$, $h(2)=1.6$, $R_1=0.5\cdot0.2+\min\{0,\,0.6\}=0.1$ and $R_2=0.5\cdot1.6=0.8$. Hence $F(0)=0.75$, $\widetilde F(1)=0.5\cdot0.1+0.5\cdot0.95=0.525$, and $W^{\mathrm{wait}}=0.05+0.25\cdot0.8+0.25\cdot\min\{2,2.35\}=0.75$. Hedging at period 1 without a reply is strictly better than both endpoints.
+\end{remark}
+
+\subsection{One confirmation shared by several keys}
+
+Keys have beliefs $\pi_k$, losses $A_{k,K},A_{k,H},B_{k,H}$ and lock times $\tau_k$, share the fee $\kappa$ and the reply, and have a common nondecreasing $h$. Losses add over keys, key $k$'s loss depends only on its own actions and its own true value, and no constraint links the keys' actions. The paper's phrase ``losses add over keys'' is meant in this sense. The delay $d\ge1$ may have any distribution, independent of the state and of the send time, possibly with $\Pr[d=\infty]>0$ (a reply that never comes). Let $g(j)=\Pr[d=j\mid d\ge j]$, with $g(j)=0$ if $\Pr[d\ge j]=0$. Let $H_k(t)=L_{H,k}(\pi_k)+h(t)$, and let $R_{k,t}$ be key $k$'s least expected loss from a reply in period $t$ on, for per-key responses (Lemma~\ref{l:reply}) or whole-reply responses (Lemma~\ref{l:whole} below).
+
+\begin{theorem}[One confirmation decomposes by key]\label{t:decomp}
+Let $V_k=\min\{\pi_kA_{k,K},H_k(0)\}$, $D_k(\tau_k)=\min\{\pi_kA_{k,K},H_k(\tau_k)\}$ and
+$D_k(t)=\min\{H_k(t),\,g(t+1)R_{k,t+1}+(1-g(t+1))D_k(t+1)\}$ for $t<\tau_k$. Then (a) some optimal policy sends the confirmation at period 0 or never, and (b) the optimal loss is $\min\{\sum_kV_k,\,\kappa+\sum_kD_k(0)\}$, attained key by key with $\sum_k(\tau_k+1)$ evaluations of $D$.
+\end{theorem}
+
+\begin{proof}
+\emph{Never sending.} Without a confirmation, nothing is observed and the beliefs stay fixed. Key $k$ can keep, with loss $\pi_kA_{k,K}$, or hedge at some $t\le\tau_k$, with loss $H_k(t)\ge H_k(0)$ because $h$ is nondecreasing. Its least loss is $V_k$, and the total is $\sum_kV_k$.
+
+(a) Before the send nothing is observed, so a policy that sends fixes a send period $t_s\ge0$. Let $J(t_s)$ be the least expected loss among policies that send at $t_s$. Consider a policy that sends at $0$ but, when the reply arrives in period $d_0$, treats it as if it had arrived in period $t_s+d_0$. Because the delay distribution does not depend on the send time, $t_s+d_0$ has the law of the arrival period of a confirmation sent at $t_s$. Because staleness and the reply's content are independent of the delay and of the send time, the joint law of the state, the content and the (pretended) arrival period is the same as under a send at $t_s$. Every policy that sends at $t_s$ can therefore be run on this delayed information, with the same law of all losses, and the fee is the same. So $J(0)\le J(t_s)$. This is the garbling argument for sequential experiments \citep[cf.][Cor.~4.3]{whitmeyer2024comparisons}.
+
+(b) After a send at $0$, the planner observes in each period only whether the reply has arrived and, once it has, its content. No action affects these observations. A joint policy is thus a collection of per-key rules, each a function of the same observation history, and no constraint links the keys' actions. Since losses add and key $k$'s loss depends only on its own actions, the expected total is $\sum_k\E[\text{loss}_k]$, and minimizing the sum over the product of per-key rule sets amounts to minimizing each term separately.
+
+For key $k$ the problem is a finite-horizon optimal stopping problem. In period $t<\tau_k$, with no reply yet and the key open, the planner may hedge, at $H_k(t)$, or wait. If it waits, the reply arrives in period $t+1$ with probability $\Pr[d=t+1\mid d\ge t+1]=g(t+1)$, after which the least loss is $R_{k,t+1}$; with probability $1-g(t+1)$, period $t+1$ starts with no reply. At $\tau_k$ with no reply, the planner takes the cheaper of keep and hedge. Backward induction gives exactly the recursion for $D_k$, and $D_k(0)$ is key $k$'s least loss. Hence $J(0)=\kappa+\sum_kD_k(0)$. With (a), the optimum is $\min\{\sum_kV_k,\kappa+\sum_kD_k(0)\}$. Computing $D_k(\tau_k),\dots,D_k(0)$ takes $\tau_k+1$ evaluations per key.
+\end{proof}
+
+Send-time independence is sufficient for (a), not necessary. Without it, (a) can fail: if a later send can bring an earlier reply, the second check in \texttt{check\_decomposition.py} finds instances where sending later is strictly better.
+
+\begin{lemma}[Whole-reply loss]\label{l:whole}
+Let a fresh reply reveal every key and a stale one report $S_0$ for every key, and let $P_0$ be the probability that no key changed. Write $m_k(t)=\E[\min\{h(t),\ell_{k,K}\}\mid\text{key }k\text{ changed}]$, with $\ell_{k,K}$ keep's loss on key $k$ in the revealed state. When key $k$ may use the whole reply, its least expected loss from a reply in period $t$ on is
+\[
+R_{k,t}=\pi_k(1-s)\,m_k(t)+\min\big\{s\pi_kA_{k,K},\ s\pi_kA_{k,H}+(Q-s\pi_k)B_{k,H}+Q\,h(t)\big\},\qquad Q=s+(1-s)P_0,
+\]
+and it is nondecreasing and 1-Lipschitz in $h(t)$. If all keys share one belief $\pi$ and one change event, $P_0=1-\pi$ and $R_{k,t}$ equals the per-key loss of Lemma~\ref{l:reply}.
+\end{lemma}
+
+\begin{proof}
+A reply that shows a change on some key is fresh, since a stale reply shows none, so it reveals every key. If key $k$ changed (probability $\pi_k(1-s)$ for a fresh reply), the planner chooses the cheaper of an exact release and keep, as in Lemma~\ref{l:reply}, with expected loss $\pi_k(1-s)m_k(t)$. If key $k$ is revealed unchanged, keep loses nothing.
+
+Otherwise the reply shows every key as stored. This happens if it is stale (probability $s$) or fresh with no key changed (probability $(1-s)P_0$), in total $Q$. Within this event, key $k$ changed only if the reply is stale, which has probability $s\pi_k$ because staleness is independent of the state; key $k$ is unchanged with probability $Q-s\pi_k$. Key $k$'s loss depends only on its own value, which is $S_0$'s value when it is unchanged; when it changed and the reply is stale, the conditional expected losses are $A_{k,K}$ and $A_{k,H}$ by independence of staleness. Keep therefore costs $s\pi_kA_{k,K}$, and a hedge now costs $s\pi_kA_{k,H}+(Q-s\pi_k)B_{k,H}+Qh(t)$; as before, later actions bring nothing and cost more. This proves the formula.
+
+The slopes in $h(t)$ are at most $\pi_k(1-s)$ and $Q$, both nonnegative. Since $P_0$ is at most the probability $1-\pi_k$ that key $k$ is unchanged, their sum satisfies
+\[
+\pi_k(1-s)+s+(1-s)P_0\le\pi_k(1-s)+s+(1-s)(1-\pi_k)=1.
+\] With one change event, $P_0=1-\pi$, so $Q=\pi s+1-\pi$ and $Q-s\pi=1-\pi$, which gives Lemma~\ref{l:reply}.
+\end{proof}
+
+\begin{corollary}[One confirmation, several keys]\label{c:shared}
+Assume geometric reply delay, additive key losses and nondecreasing concave $h$, with per-key or whole-reply responses. Let $V_k$ be as in Theorem~\ref{t:decomp}, and let $W_k=\min\{F_k(0),W^{\mathrm{wait}}_k\}$ be the cheaper of an immediate hedge and waiting, as in Proposition~\ref{p:defer}, computed with key $k$'s $R_{k,t}$. Some optimal policy sends the confirmation at period 0 if $\sum_k(V_k-W_k)>\kappa$ and never otherwise, and gives each key the choice that attains $W_k$ or $V_k$.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{t:decomp}, the optimum is $\min\{\sum_kV_k,\kappa+\sum_kD_k(0)\}$. With geometric delay, $g\equiv\rho$, and key $k$'s stopping problem is the one-key problem of Proposition~\ref{p:defer} with $R_t=R_{k,t}$. The proof of Proposition~\ref{p:defer}(a) used only that $R_t$ is a nondecreasing, 1-Lipschitz function of $h(t)$, which Lemmas~\ref{l:reply} and~\ref{l:whole} give for both response types. Hence $D_k(0)=W_k$. Sending is optimal if and only if $\kappa+\sum_kW_k<\sum_kV_k$, that is, $\sum_k(V_k-W_k)>\kappa$; at equality both choices are optimal, and ``never'' is one of them. Each key then follows the plan that attains $W_k$ (with the send) or $V_k$ (without).
+\end{proof}
+
+\begin{remark}[Two-week example in the paper]
+Two weeks lock at period 1, when the reply arrives ($\rho=1$), with $s=0.5$, $h(t)=0.1t$, and independent changes of probability $0.5$, so $P_0=0.25$ and $Q=0.625$. Week 2 has $A_K=4$ (one changed state), $A_H=0.5$ and $B_H=1$, so $V=\min\{2,0.75\}=0.75$. With its own value, $R_1=0.5\cdot0.5\cdot0.1+\min\{1,\,0.125+0.5+0.075\}=0.725$: the posterior after ``stored'' is $0.25/0.75=1/3$, and the planner hedges on that branch. With the whole reply, $R_1=0.025+\min\{1,\,0.125+0.375+0.0625\}=0.5875$. If both weeks have these losses, each saves $0.75-0.725=0.025$ from its own value, so a confirmation costing $0.04$ pays only for the pair.
+\end{remark}
+
+\section{Numerical checks}\label{s:checks}
+
+The scripts use only the Python standard library and are run from the artifact root.
+
+\begin{center}\small
+\begin{tabular}{p{0.45\textwidth}p{0.45\textwidth}}
+\hline
+Result & Script in \texttt{theory/}\\
+\hline
+Proposition~\ref{p:query} & \texttt{check\_multi\_epoch.py}\\
+Proposition~\ref{p:defer}; convex remark & \texttt{check\_costly\_deferral.py}; \texttt{check\_shared\_query.py}\\
+Theorem~\ref{t:decomp} & \texttt{check\_decomposition.py}\\
+Corollary~\ref{c:shared}, per-key responses & \texttt{check\_shared\_query.py}\\
+Corollary~\ref{c:shared}, whole-reply responses; two-week example & \texttt{check\_whole\_reply.py}\\
+Proposition~\ref{p:defer}, Theorem~\ref{t:decomp} and Corollary~\ref{c:shared} against an independent state-level solver & \texttt{check\_state\_level.py}\\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem[Ben-Tal, El Ghaoui, and Nemirovski(2009)]{bental2009robust}
+A.~Ben-Tal, L.~El Ghaoui, and A.~Nemirovski. \emph{Robust Optimization}. Princeton University Press, 2009.
+\bibitem[Smallwood and Sondik(1973)]{smallwood1973optimal}
+R.~D. Smallwood and E.~J. Sondik. The optimal control of partially observable Markov processes over a finite horizon. \emph{Operations Research}, 21(5):1071--1088, 1973.
+\bibitem[Soyster(1973)]{soyster1973convex}
+A.~L. Soyster. Convex programming with set-inclusive constraints and applications to inexact linear programming. \emph{Operations Research}, 21(5):1154--1157, 1973.
+\bibitem[Whitmeyer and Williams(2024)]{whitmeyer2024comparisons}
+M.~Whitmeyer and C.~Williams. Comparisons of sequential experiments for additively separable problems. arXiv:2405.13709, 2024.
+\end{thebibliography}
+
+\end{document}

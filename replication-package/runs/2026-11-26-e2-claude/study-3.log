@@ -1,0 +1,127 @@
+claude-haiku-5-5: available; input tokens on 32 sample requests mean 1606.0, max 1689
+claude-sonnet-5-5: available; input tokens on 32 sample requests mean 1606.0, max 1689
+claude-opus-5-5: available; input tokens on 32 sample requests mean 1607.0, max 1690
+no batch from 2026-11-27T18:09:50+00:00 in the account's batch list
+claude-opus-5-5: batch msgbatch_012JpQ4RZAXTrH69X5UDNWhf with 124 requests submitted (worst case $3.09)
+batch msgbatch_012JpQ4RZAXTrH69X5UDNWhf stored, $0.6367; $9.0192 spent of $40.00
+done: $9.0192 spent here, $9.6846 with the pilot, of a $40.00 cap
+{
+ "claude-haiku-5-5/A": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "delta": 479,
+   "abstain": 133
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 180.7,
+  "max_output_tokens": 348,
+  "cost_usd": 0.0756
+ },
+ "claude-sonnet-5-5/A": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "delta": 475,
+   "abstain": 137
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 161.7,
+  "max_output_tokens": 309,
+  "cost_usd": 1.4538
+ },
+ "claude-opus-5-5/A": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "abstain": 132,
+   "delta": 480
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 166.1,
+  "max_output_tokens": 509,
+  "cost_usd": 2.9358
+ },
+ "claude-haiku-5-5/B": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "no_change": 94,
+   "delta": 449,
+   "abstain": 69
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 175.8,
+  "max_output_tokens": 361,
+  "cost_usd": 0.078
+ },
+ "claude-sonnet-5-5/B": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "delta": 450,
+   "no_change": 114,
+   "abstain": 48
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 154.2,
+  "max_output_tokens": 306,
+  "cost_usd": 1.4939
+ },
+ "claude-opus-5-5/B": {
+  "stored": 612,
+  "planned": 612,
+  "missing": 0,
+  "stop_reasons": {
+   "end_turn": 612
+  },
+  "kinds": {
+   "delta": 446,
+   "no_change": 114,
+   "abstain": 52
+  },
+  "refusals": 0,
+  "truncated": 0,
+  "errors": 0,
+  "retried": 0,
+  "mean_output_tokens": 150.6,
+  "max_output_tokens": 489,
+  "cost_usd": 2.967
+ }
+}
+exit 0

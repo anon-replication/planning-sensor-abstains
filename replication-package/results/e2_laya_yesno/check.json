@@ -1,0 +1,53 @@
+{
+ "token": "e2-trial-2026-11-26-laya-yesno",
+ "per_category": 5,
+ "by_stratum": {
+  "cancel": {
+   "notices": 5,
+   "abstained": 0,
+   "r_below_0.8": 5,
+   "r_above_0.8": 0,
+   "mean_r_yesno": 0.7238,
+   "mean_r_original_wording": 0.9569
+  },
+  "cut": {
+   "notices": 45,
+   "abstained": 3,
+   "r_below_0.8": 42,
+   "r_above_0.8": 0,
+   "mean_r_yesno": 0.6346,
+   "mean_r_original_wording": 0.9892
+  },
+  "increase": {
+   "notices": 20,
+   "abstained": 2,
+   "r_below_0.8": 18,
+   "r_above_0.8": 0,
+   "mean_r_yesno": 0.5813,
+   "mean_r_original_wording": 0.9886
+  },
+  "no_change": {
+   "notices": 20,
+   "abstained": 0,
+   "r_below_0.8": 20,
+   "r_above_0.8": 0,
+   "mean_r_yesno": 0.5104,
+   "mean_r_original_wording": 0.9671
+  },
+  "vague": {
+   "notices": 10,
+   "abstained": 0,
+   "r_below_0.8": 10,
+   "r_above_0.8": 0,
+   "mean_r_yesno": 0.5826,
+   "mean_r_original_wording": 0.9909
+  }
+ },
+ "tests": {
+  "quiet: more than half of read notices r < 0.8": true,
+  "change: more than half of read notices r > 0.8": false,
+  "quiet: abstentions at most half": true,
+  "change: abstentions at most half": true
+ },
+ "verdict": "FAIL"
+}

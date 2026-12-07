@@ -1,0 +1,47 @@
+{
+ "amendment": 1,
+ "cap_usd": 40,
+ "cases_sha256": "ad1acc00ef4e8f71c7f45f6fb3911985f6e135f5b200dc7f4e19122f4d1d46df",
+ "date": "2026-11-26",
+ "decided_by": "the authors, 26 Nov 2026",
+ "drafted_by": "Claude, for the authors",
+ "files": {
+  "tests/experiments/test_e2_claude.py": "b848f74fdbae0c6f072bd43cc3e3cc834e739bc7fc3500e2760a07ea4551ae68",
+  "tools/e2_claude_reader.py": "15028c1b4a6730c200fc674f4dfc159b9d4d14e974ad535593126b7ecf56f0fe"
+ },
+ "freeze_commit": "16dfcdabe40057352096fb294f31e51b9e28e4d0",
+ "models": [
+  "claude-haiku-5-5",
+  "claude-sonnet-5-5",
+  "claude-opus-5-5"
+ ],
+ "pilot": {
+  "cost_usd": 0.6654,
+  "replies": 264,
+  "report": "runs/2026-11-26-e2-claude/report.md"
+ },
+ "protocol_sha256_amended": "63bc11ab35621c08a4c0f8c75fe0f07271552db128922f85cb4c60773ae4c8e5",
+ "protocol_sha256_frozen": "6975a19df76b8a5e467a1b28a1fafcc4f140a784633e4e2e4df001cd05c1cd3d",
+ "role": "extra analysis; counts toward no hypothesis",
+ "settings": {
+  "api": "Message Batches",
+  "contracts": [
+   "A",
+   "B"
+  ],
+  "effort": "low",
+  "max_tokens": {
+   "claude-haiku-5-5": 1024,
+   "claude-opus-5-5": 2048,
+   "claude-sonnet-5-5": 1024
+  },
+  "repeats": 2,
+  "structured_outputs": true,
+  "temperature": "model default (not accepted)",
+  "thinking": {
+   "claude-haiku-5-5": "disabled",
+   "claude-opus-5-5": "adaptive (cannot be turned off)",
+   "claude-sonnet-5-5": "between_tools"
+  }
+ }
+}
